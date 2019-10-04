@@ -78,4 +78,5 @@ First need to get to grips with basic cloud computing:<br/>
 
 <br/><br/>
 * Summary graph
-[[File:Cloud Computing Graph.png|left|frameless|1000px]]
+![Cloud-Computing](https://github.com/spamela/ALC_IRIS/blob/master/plots_and_images/Cloud_Computing_Graph.png)
+
