@@ -8,7 +8,7 @@ Was given a VM by Codas. Address is ditto.apps.l and created a "ditto" user next
 psswd: ditto2echo4culham <br>
 This VM is a Scientific Linux, so use yum instead of apt for all installs.<br>
 
-There, deployed a ditto server using the official documentation [https://github.com/ukaea/ditto/wiki/Deployment https://github.com/ukaea/ditto/wiki/Deployment] <br>
+There, deployed a ditto server using the official documentation [https://github.com/ukaea/ditto/wiki/Deployment ](https://github.com/ukaea/ditto/wiki/Deployment ) <br>
 Server address is ditto.apps.l:8888 <br>
 Tested, however Ditto does not use multi-threads, meaning if you launch 10 Ditto requests, they will just queue each other, very inefficient. <br>
 Now one of the main goals is to do this multi-threading. Speak to J.Hollocombe about this, he knows how to do it by hiding multiple Ditto services behind a single URL/port.
