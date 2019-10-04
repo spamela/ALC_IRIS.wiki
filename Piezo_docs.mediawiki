@@ -98,6 +98,7 @@ which you need to create. You can use the file example_configuration.ini in that
  cd ~/piezo/piezo_web_app/PiezoWebApp/
  wget https://raw.githubusercontent.com/alahiff/piezo/master/configuration.ini
 This configuration looks like this:
+ 
  [Logging]
  LogFolderLocation = PATH_TO_LOG_FOLDER
  LoggingLevel = INFO
@@ -115,6 +116,7 @@ This configuration looks like this:
  SecretsDir = /etc/secrets/
  TempUrlExpirySeconds = 600
 so, for example, if using a Minio server as in [[Piezo_with_Minio|Piezo_with_Minio]], this will need to look like this:
+ 
  [Logging]
  LogFolderLocation = /tmp
  LoggingLevel = INFO
@@ -132,6 +134,7 @@ so, for example, if using a Minio server as in [[Piezo_with_Minio|Piezo_with_Min
  SecretsDir = /etc/secrets/
  TempUrlExpirySeconds = 600
 or, if you are using the ECHO S3 server at STFC directly, then it would look like this:
+ 
  [Logging]
  LogFolderLocation = /tmp
  LoggingLevel = INFO
