@@ -174,3 +174,5 @@ Basically:
 * and we collect 1 function at the end for Dakota to minimise
 At the end of the run, at the bottom of the file <code>dakota_jorek.out</code>, you have the best run found.
 
+=== Running Dakota in chain, to optimise each equilibrium of the multi-dim scan ===
+Now, we want to combine the above Dakota utilities. There seems to be an hybrid way to run Dakota with multiple models sequentially, however, this seems to be aimed at single cases models, eg. coarse optimisation followed by precise optimisation. But I could not make it work for a multi-dim scan that produces several work-dirs, and then run the optimisation in each work dir. In the end, it seems much simpler to simply have a script that takes care of this by launching multiple dakota jobs...
