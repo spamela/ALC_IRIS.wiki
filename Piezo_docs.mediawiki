@@ -169,8 +169,8 @@ There are a lot of details in that file, but the most important ones are the doc
 
 === Deploying Piezo ===
 In order to deploy Piezo, you need two files. Presumably, these could be combined, but the second one was made by A.Lahiff, who found that there were some extra things needed if using a proper cluster (not with Harbour, as advised by Tesela). These two files are:<br/>
-[[piezo-deploy-svc-file|piezo-deploy-svc.yaml]]<br/>
-[[piezo-extras-file|piezo-extras.yaml]]<br/>
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/piezo-deploy-svc.yaml
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/piezo-extras.yaml
 You will need to update some of the details in these files:<br/>
 '''a)''' you need to use the correct docker login, ie. replace <code>spamela2</code> with yours.<br/>
 '''b)''' you need to use the correct node-name, ie. replace <code>stank8smaster</code> with whichever node name you want to use. You can list the node names by running <code>kubectl get nodes</code> but I have never tried with one of the worker nodes, I am not sure it matters.<br/>
