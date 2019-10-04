@@ -172,4 +172,5 @@ Basically:
 * we request all the files from the directory <code>files_for_dakota</code>
 * we run cases in parallel when possible using 16 cores (note that the optimisation is sequential and thus poorly parallelised, however, when Dakota calculates the gradients, it needs to evaluate the JOREK code for several input values, and these can be run in parallel at least...)
 * and we collect 1 function at the end for Dakota to minimise
+At the end of the run, at the bottom of the file <code>dakota_jorek.out</code>, you have the best run found.
 
