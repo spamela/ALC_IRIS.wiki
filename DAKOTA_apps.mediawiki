@@ -79,8 +79,6 @@ Now, the Dakota input file, dakota_jorek.in is very simple:
            results_file    = 'dakota_params.out'
            work_directory named='workdir_jorek' directory_tag directory_save file_save
            copy_files = 'files_for_dakota/*'
-           #aprepro
-           #deactivate active_set_vector
          asynchronous
            evaluation_concurrency = 48
  
@@ -88,3 +86,12 @@ Now, the Dakota input file, dakota_jorek.in is very simple:
    response_functions = 4
    no_gradients
    no_hessians
+Basically:
+* we save the output data into <code>dakota_jorek.dat</code>
+* we do a multi-dimensional partition with two variables with a 5x5 grid domain
+* for variables <code>x1</code> and <code>x2</code> both going from 0 to 1
+* we use a script interface to run JOREK, namely the <code>simulator_script.perl</code>
+* we save all the working directories of Dakota as <code>workdir_jorek.##</code>
+* we request all the files from the directory <code>files_for_dakota</code>
+* we run all scan cases in parallel (since they are independent) using 48 cores (this is for one Marconi node)
+* and we collect 4 functions at the end for Dakota to save into <code>dakota_jorek.dat</code> (these for function are the output of the <code>simulator_script.perl</code>: current, current-target, edge-current, bootstrap-current).
