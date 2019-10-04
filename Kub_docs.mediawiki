@@ -113,94 +113,16 @@ Note that at this point, this tutorial website creates a new <code>ubuntu</code>
 
 == Deploy K8s dependencies on the hosts ==
 
-Now, we use Ansible to deploy the dependencies to be installed. Again, from that same website, create the file <code>kube-dependencies.yml</code> containing:
- - hosts: all
-   become: yes
-   tasks:
-    - name: install Docker
-      apt:
-        name: docker.io
-        state: present
-        update_cache: true
- 
-    - name: install APT Transport HTTPS
-      apt:
-        name: apt-transport-https
-        state: present
- 
-    - name: add Kubernetes apt-key
-      apt_key:
-        url: https://packages.cloud.google.com/apt/doc/apt-key.gpg
-        state: present
- 
-    - name: add Kubernetes' APT repository
-      apt_repository:
-       repo: deb http://apt.kubernetes.io/ kubernetes-xenial main
-       state: present
-       filename: 'kubernetes'
- 
-    - name: install kubelet
-      apt:
-        name: kubelet=1.14.0-00
-        state: present
-        update_cache: true
- 
-    - name: install kubeadm
-      apt:
-        name: kubeadm=1.14.0-00
-        state: present
- 
-    - name: create mount-directory /data in case you want to deploy Minio
-      file:
-        path: /data
-        state: directory
- 
- - hosts: master
-   become: yes
-   tasks:
-    - name: install kubectl
-      apt:
-        name: kubectl=1.14.0-00
-        state: present
-        force: yes
+Now, we use Ansible to deploy the dependencies to be installed. Again, from that same website, create the file <code>kube-dependencies.yml</code>:
+ wget https://github.com/spamela/ALC_IRIS/blob/master/Kubernetes/kube-dependencies.yml
 And then ran the command<br/>
 <code>ansible-playbook -i hosts  --private-key=~/.key_stan ~/kube-cluster/kube-dependencies.yml</code><br/>
 <br/>
 
 == Set up Master node ==
 
-Now, to set up the master node, by creating the file <code>master.yml</code> with the following content:
- - hosts: master
-   become: yes
-   tasks:
-     - name: initialize the cluster
-       shell: kubeadm init --pod-network-cidr=10.244.0.0/16 >> cluster_initialized.txt
-       args:
-         chdir: $HOME
-         creates: cluster_initialized.txt
- 
-     - name: create .kube directory
-       become: yes
-       become_user: root
-       file:
-         path: $HOME/.kube
-         state: directory
-         mode: 0755
- 
-     - name: copy admin.conf to user's kube config
-       copy:
-         src: /etc/kubernetes/admin.conf
-         dest: ~/.kube/config
-         remote_src: yes
-         owner: root
- 
-     - name: install Pod network
-       become: yes
-       become_user: root
-       shell: kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/a70459be0084506e4ec919aa1c114638878db11b/Documentation/kube-flannel.yml >> pod_network_setup.txt
-       args:
-         chdir: $HOME
-         creates: pod_network_setup.txt
+Now, to set up the master node, by creating the file <code>master.yml</code>:
+ wget https://github.com/spamela/ALC_IRIS/blob/master/Kubernetes/master.yml
 And execute with the command<br/>
  ansible-playbook -i hosts  --private-key=~/.key_stan ~/kube-cluster/master.yml
 Then, by logging into the master node and executing <code>kubectl get nodes</code> should confirm that you are the master.<br/>
@@ -209,27 +131,7 @@ Then, by logging into the master node and executing <code>kubectl get nodes</cod
 == Set up the worker nodes ==
 
 Create the new file <code>workers.yml</code> with the following content:
- - hosts: master
-   become: yes
-   gather_facts: false
-   tasks:
-     - name: get join command
-       shell: kubeadm token create --print-join-command
-       register: join_command_raw
- 
-     - name: set join command
-       set_fact:
-         join_command: "{{ join_command_raw.stdout_lines[0] }}"
- 
- 
- - hosts: workers
-   become: yes
-   tasks:
-     - name: join cluster
-       shell: "{{ hostvars['master'].join_command }} >> node_joined.txt"
-       args:
-         chdir: $HOME
-         creates: node_joined.txt
+ wget https://github.com/spamela/ALC_IRIS/blob/master/Kubernetes/workers.yml
 And execute the following command:<br/>
  ansible-playbook -i hosts  --private-key=~/.key_stan ~/kube-cluster/workers.yml
 Note! It may be necessary to reboot, either your master node, or your entry-node, or both, otherwise the command hangs forever when joining the nodes...<br/>
