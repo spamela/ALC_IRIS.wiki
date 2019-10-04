@@ -195,3 +195,4 @@ Now, we want to combine the above Dakota utilities. There seems to be an hybrid 
    `cp $dir/injt60sa.in $dir/files_for_dakota/injt60sa.template`;
    `cd $dir ; sbatch run_job; cd $workdir`;
  }
+where we have included, inside the directory dakota_optimise/, all the necessary files. Note that these are difference from the one above, since it needs to run from an input file that does not have the flags. See file <code>dakota_optimise/simulator_script_noflags.perl</code>
