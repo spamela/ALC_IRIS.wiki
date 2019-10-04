@@ -1,0 +1,9 @@
+=== Installing Dakota ===
+Dakota seems to be available on most architectures.<br/>
+On freia machines at CCFE, simply load the dakota module: <code>module load dakota</code>.<br/>
+On Marconi, you need to apply the following modules to get dakota:
+ module load profile/eng
+ module load autoload dakota
+<br/>
+
+=== Using Dakota for a basic multi-dimentional scan ===
