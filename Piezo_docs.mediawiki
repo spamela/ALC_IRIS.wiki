@@ -96,7 +96,7 @@ The credentials of the S3 server Piezo connects to are inside the file
  ~/piezo/piezo_web_app/PiezoWebApp/configuration.ini
 which you need to create. You can use the file example_configuration.ini in that same directory, or the file from A.Lahiff:
  cd ~/piezo/piezo_web_app/PiezoWebApp/
- wget https://raw.githubusercontent.com/alahiff/piezo/master/configuration.ini
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/configuration.ini
 This configuration looks like this:
  
  [Logging]
@@ -161,7 +161,7 @@ After you've created the config file, you need to deploy it on K8s:
 After that, you need to create the file
  ~/piezo/piezo_web_app/PiezoWebApp/validation_rules.json
 which can be based on either the <code>example_validation_rules.json</code> file in the same directory, or the file from A.Lahiff:
- wget https://raw.githubusercontent.com/alahiff/piezo/master/validation_rules.json
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/validation_rules.json
 There are a lot of details in that file, but the most important ones are the docker images for the Piezo and Spark containers, which you should change. ie. replace all instances of alahiff with spamela2, or whatever your docker login is. Then, you can create the file on K8s:
  cd ~/piezo/piezo_web_app/PiezoWebApp/
  kubectl create configmap validation-rules --from-file=validation_rules.json
@@ -201,14 +201,7 @@ If using Minio as the S3 server, as explained in [[Piezo_with_Minio|Piezo_with_M
  wget https://raw.githubusercontent.com/ukaea/piezo/2544c9176b5d93b6c0af4103d97674c30a41ab6b/SystemTests/roles/example_scripts/files/pi.py
  ./mc cp pi.py minioname/piezobucket/inputs/
 where obviously you should have set up <code>minioname</code> and <code>piezobucket</code> accordingly with the <code>configuration.ini</code> file of piezo. Then, you can create a .json file which includes all your parameters, for example, <code>demo-pi.json</code>:
- {
-         "name":"python-pi",
-         "language":"Python",
-         "python_version":"2",
-         "path_to_main_app_file":"s3a://piezobucket/inputs/pi.py",
-         "label":"pi-test",
-         "arguments": ["10"]
- }
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/demo-pi.json
 Then, you can launch this job as
  curl -X POST -H "Content-Type: application/json" -d@demo-pi.json http://10.100.205.6:8888/piezo/submitjob
 get the corresponding job-name using
