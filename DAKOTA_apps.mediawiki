@@ -95,3 +95,10 @@ Basically:
 * we request all the files from the directory <code>files_for_dakota</code>
 * we run all scan cases in parallel (since they are independent) using 48 cores (this is for one Marconi node)
 * and we collect 4 functions at the end for Dakota to save into <code>dakota_jorek.dat</code> (these for function are the output of the <code>simulator_script.perl</code>: current, current-target, edge-current, bootstrap-current).
+<br/>
+After all this, you can also plot the 2D data using this simple python script <code>plot_2D_array.py</code>, which reads the <code>dakota_jorek.dat</code> file
+
+=== Running an optimisation with Dakota ===
+Here we optimise an equilibrium to ensure that we have the correct total current and bootstrap current. Since changing the edge pressure gradient changes the bootstrap current and the plasma volume and total current etc., there is no guarantee that the simple scaling of our FFprime in the above scan will result in an equilibrium that is consistent with the initial case. Download and unzip this example: [https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_optimise.zip?raw=true https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_optimise.zip?raw=true].<br/>
+In the folder <code>dakota_optimise</code> you will fin several files and folders.<br/>
+
