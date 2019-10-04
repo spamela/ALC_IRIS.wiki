@@ -1,14 +1,13 @@
-# Documentation for ALC-IRIS works
+== Documentation for ALC-IRIS works ==
 <br/><br/><br/>
 
-
-## Deploying ditto at CCFE
+=== Deploying ditto at CCFE ===
 
 Was given a VM by Codas. Address is ditto.apps.l and created a "ditto" user next to root.<br>
 psswd: ditto2echo4culham <br>
 This VM is a Scientific Linux, so use yum instead of apt for all installs.<br>
 
-There, deployed a ditto server using the official documentation [https://github.com/ukaea/ditto/wiki/Deployment ](https://github.com/ukaea/ditto/wiki/Deployment ) <br>
+There, deployed a ditto server using the official documentation [https://github.com/ukaea/ditto/wiki/Deployment https://github.com/ukaea/ditto/wiki/Deployment] <br>
 Server address is ditto.apps.l:8888 <br>
 Tested, however Ditto does not use multi-threads, meaning if you launch 10 Ditto requests, they will just queue each other, very inefficient. <br>
 Now one of the main goals is to do this multi-threading. Speak to J.Hollocombe about this, he knows how to do it by hiding multiple Ditto services behind a single URL/port.
@@ -16,7 +15,7 @@ Now one of the main goals is to do this multi-threading. Speak to J.Hollocombe a
 Still need to mount LUSTRE on it. This looks like it won't be possible though. Codas said they can't do it...<br>
 <br/><br/><br/>
 
-## Mounting LUSTRE, see email from Shaun 16/05/19
+=== Mounting LUSTRE, see email from Shaun 16/05/19 ===
 
 * See [http://wiki.lustre.org/Mounting_a_Lustre_File_System_on_Client_Nodes http://wiki.lustre.org/Mounting_a_Lustre_File_System_on_Client_Nodes] for details on how to mount
 * and [http://wiki.lustre.org/Installing_the_Lustre_Software#Lustre_Client_Software_Installation http://wiki.lustre.org/Installing_the_Lustre_Software#Lustre_Client_Software_Installation] for installation of the right sources as these are available (allegedly) in EPEL, they are free to use. <br/>
@@ -29,13 +28,13 @@ However, when trying to ping this from the ditto VM, I got nothing.
 Sent a MARVAL request to D.Robson to check if it is possible to do this (it seems LUSTRE is on a separate network, which I think is what D.Robson meant in the first place...)
 <br/><br/><br/>
 
-## VVUQ Dakota and VECMA applications
+=== VVUQ Dakota and VECMA applications ===
 Record log of activities for VVUQ using Dakota and VECMA applications.
 * [[VECMA_apps|VECMA applications]]
 * [[DAKOTA_apps|DAKOTA applications]]
 <br/><br/><br/>
 
-## VMs at STFC
+=== VMs at STFC ===
 
 Need to login at the STFC openstack to start VMs on their cluster:<br/>
 [https://openstack.stfc.ac.uk/project/instances/ https://openstack.stfc.ac.uk] <br/>
@@ -49,7 +48,7 @@ ssh -X -i KEY_NAME root@ip-address
 </code>
 <br/><br/><br/>
 
-## Getting started with Piezo
+=== Getting started with Piezo ===
 This is everything, but the most important links are these two:<br/>
 [[Kub_docs|Create a Kubernetes cluster]]<br/>
 [[Piezo_docs|Install Piezo on K8s cluster]]<br/>
@@ -79,3 +78,4 @@ First need to get to grips with basic cloud computing:<br/>
 
 <br/><br/>
 * Summary graph
+[[File:Cloud Computing Graph.png|left|frameless|1000px]]
