@@ -12,7 +12,6 @@ This script expects the name of the JOREK input file as argument, ie. it is run 
 and it outputs the expected CSV format for easyVVUQ. In this case, we record the volume and the current, eg. the file <code>output.csv</code>
  Volume,Current
  197.3787825,0.2038152
-<br/>
 In order to launch easyVVUQ with this script, of course you need to have the code installed, in this case in <code>/marconi_work/FUA33_ELM-UK/spamela/VECMA/jorek_test/jorek</code>, and the template input file <code>intear.template</code>:
  wget https://github.com/spamela/ALC_IRIS/blob/master/VECMA_apps/intear.template
 Here it is clear that we have chosen to allow the variation of three variables, <code>$R_geo_input</code>, <code>$FF_0_input</code> and <code>$T_0_input</code>.<br/>
@@ -20,7 +19,6 @@ Finally, we launch easyVVUQ using the python script <code>easyvvuq_jorek_test.py
  wget https://github.com/spamela/ALC_IRIS/blob/master/VECMA_apps/easyvvuq_jorek_test.py
 This is run as:
  python3 ./easyvvuq_jorek_test.py
-<br/>
 It is important to note that the parameter <code>replicas=2</code> is quite important. This is designed for code that have some random generator element to them, such that if you run twice with the same input, you might get different outputs. Of course in the case of JOREK, this is not the case, and therefore you could assume that having <code>replicas=1</code> is sufficient. However, for some reason the analysis of the final result has a bug and it expects <code>replicas>=2</code>. This was raised as an issue on the VECMA-easyVVUQ github.
 
 === Running easyVVUQ-QCGPJ ===
