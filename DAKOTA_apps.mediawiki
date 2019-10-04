@@ -18,6 +18,7 @@ First, consider the python script <code>modify_profiles.py</code>:
  ./modify_profiles.py
 this which simply illustrates what we are doing here with Dakota. Given a JT-60SA equilibrium, based on JETTO simulations, and used by S.Futatani for pellet simulations, we scan the pedestal pressure gradient. Indeed, the pedestal profile given by JETTO is absolutely not physical (much too wide), and therefore this is a good exercise to scan both the density and temperature gradients in order to find a peeling-ballooning unstable case. In addition, the interest here is to find an equilibrium which is only slightly below the stability threshold, which will be very beneficial to S.Futatani, who needs to trigger the ELM starting from a stable equilibrium. ie. if he uses a very stable case, like the one sent by JETTO, the pellet probably won't ever trigger an ELM, but if he uses an unstable case, he will not know if the pellet triggers, since there would be a natural ELM anyway, hence, he needs to be just below the threshold.<br/>
 Anyway, when scanning the pressure gradient, this changes the edge current, and therefore the edge FFprime also needs to be modified. This can be seen in the file <code>files_for_dakota/injt60sa.template</code>, which includes flags for the variables to change:
+ 
  rho_0       = 1.000000
  rho_1       = 0.030000
  rho_coef(1) = -0.440000
@@ -33,7 +34,7 @@ Anyway, when scanning the pressure gradient, this changes the edge current, and 
  T_coef(3)   = 0.216169
  T_coef(4)   = CHANGE_T4 !0.057743
  T_coef(5)   = CHANGE_T5 !0.947335
-
+ 
  FF_0       = 1.4
  FF_1       = 0.0
  FF_coef(1) = -0.4
