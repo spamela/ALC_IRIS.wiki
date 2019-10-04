@@ -97,10 +97,12 @@ Following from the same website, created a hosts file in a new directory <code>~
 <code>~/kube-cluster/hosts</code><br/>
 containing the following groups:<br/>
  [masters]
- master ansible_host=192.168.251.27 ansible_user=root<br/>
+ master ansible_host=192.168.251.27 ansible_user=root
+ 
  [workers]
  worker1 ansible_host=192.168.251.42 ansible_user=root
- worker2 ansible_host=192.168.251.15 ansible_user=root<br/>
+ worker2 ansible_host=192.168.251.15 ansible_user=root
+ 
  [all:vars]
  ansible_python_interpreter=/usr/bin/python3
 <br/>
@@ -118,33 +120,40 @@ Now, we use Ansible to deploy the dependencies to be installed. Again, from that
       apt:
         name: docker.io
         state: present
-        update_cache: true<br/>
+        update_cache: true
+ 
     - name: install APT Transport HTTPS
       apt:
         name: apt-transport-https
-        state: present<br/>
+        state: present
+ 
     - name: add Kubernetes apt-key
       apt_key:
         url: https://packages.cloud.google.com/apt/doc/apt-key.gpg
-        state: present<br/>
+        state: present
+ 
     - name: add Kubernetes' APT repository
       apt_repository:
        repo: deb http://apt.kubernetes.io/ kubernetes-xenial main
        state: present
-       filename: 'kubernetes'<br/>
+       filename: 'kubernetes'
+ 
     - name: install kubelet
       apt:
         name: kubelet=1.14.0-00
         state: present
-        update_cache: true<br/>
+        update_cache: true
+ 
     - name: install kubeadm
       apt:
         name: kubeadm=1.14.0-00
-        state: present<br/>
+        state: present
+ 
     - name: create mount-directory /data in case you want to deploy Minio
       file:
         path: /data
-        state: directory<br/>
+        state: directory
+ 
  - hosts: master
    become: yes
    tasks:
@@ -167,20 +176,23 @@ Now, to set up the master node, by creating the file <code>master.yml</code> wit
        shell: kubeadm init --pod-network-cidr=10.244.0.0/16 >> cluster_initialized.txt
        args:
          chdir: $HOME
-         creates: cluster_initialized.txt<br/>
+         creates: cluster_initialized.txt
+ 
      - name: create .kube directory
        become: yes
        become_user: root
        file:
          path: $HOME/.kube
          state: directory
-         mode: 0755<br/>
+         mode: 0755
+ 
      - name: copy admin.conf to user's kube config
        copy:
          src: /etc/kubernetes/admin.conf
          dest: ~/.kube/config
          remote_src: yes
-         owner: root<br/>
+         owner: root
+ 
      - name: install Pod network
        become: yes
        become_user: root
@@ -202,10 +214,13 @@ Create the new file <code>workers.yml</code> with the following content:
    tasks:
      - name: get join command
        shell: kubeadm token create --print-join-command
-       register: join_command_raw<br/>
+       register: join_command_raw
+ 
      - name: set join command
        set_fact:
-         join_command: "{{ join_command_raw.stdout_lines[0] }}"<br/><br/>
+         join_command: "{{ join_command_raw.stdout_lines[0] }}"
+ 
+ 
  - hosts: workers
    become: yes
    tasks:
