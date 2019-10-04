@@ -101,4 +101,72 @@ After all this, you can also plot the 2D data using this simple python script <c
 === Running an optimisation with Dakota ===
 Here we optimise an equilibrium to ensure that we have the correct total current and bootstrap current. Since changing the edge pressure gradient changes the bootstrap current and the plasma volume and total current etc., there is no guarantee that the simple scaling of our FFprime in the above scan will result in an equilibrium that is consistent with the initial case. Download and unzip this example: [https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_optimise.zip?raw=true https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_optimise.zip?raw=true].<br/>
 In the folder <code>dakota_optimise</code> you will fin several files and folders.<br/>
+Here the <code>simulator_script.perl</code> is very similar, except that it will only change the FFprime. Again, there are two parameters, <code>x1</code> and <code>x2</code>, for the global current profile and the edge current respectively. However, in the JOREK template, we have three parameters:
+ 
+ FF_0       = 1.4
+ FF_1       = 0.0
+ FF_coef(1) = CHANGE_FF1 !-0.4
+ FF_coef(2) = CHANGE_FF2 !-0.8
+ FF_coef(3) = +0.2
+ FF_coef(4) = 0.005
+ FF_coef(5) = 1.005
+ FF_coef(6) = CHANGE_FF6 !-0.35
+ FF_coef(7) = 0.92
+ FF_coef(8) = 0.07
+The first two are controlled by <code>x1</code> to change the global current. In the <code>simulator_script.perl</code>, the sum of <code>FF_coef(1)+FF_coef(2)+FF_coef(3)</code> is always kept to be -1. These parameters are a polynomial that looks like
+ P = FF_0 + FF_coef(1)*psi + FF_coef(2)*psi**2 + FF_coef(3)*psi**3
+hence by keeping the sum to -1, we ensure the FFprime always goes from FF_0 (at psi=0) to 0 (at psi=1). So, for example, if FF_coef(1)=-1 and the other two are zero, you have a linear slope of the current, and if instead, you have FF_coef(2)=-1 and the other two are zero, you have a downward parabola in current, which will result in much more total current in the plasma. This is how we control the global current.<br/>
+The third parameter is the amplitude of the edge current, which is controlled by <code>x2</code>, to make sure the edge current is close to the bootstrap current.<br/>
+As seen at the end of the <code>simulator_script.perl</code>, we output a single function that needs to be minimised:
+ F = (current - target_current)**2 / target_current**2 + (j_edge - 1.2*j_boot)**2 / (1.2*j_boot)**2
+In other words, by minimising this function, we make sure the total current converges to the target current we set as input, and likewise we make sure the edge current converges to 120% of the bootstrap current for that corresponding equilibrium.<br/>
+Here again, the dakota input file <code>dakota_jorek.in</code> is very simple:
+ 
+ environment
+   tabular_data
+     tabular_data_file = 'dakota_jorek.dat'
+ 
+ method
+   optpp_fd_newton
+     convergence_tolerance = 1e-5
+     max_iterations = 100
+ 
+ model
+   single
+ 
+ variables
+   continuous_design = 2
+     descriptors       'x1'      "x2"
+     initial_point     -0.4      -0.4
+     lower_bounds      -1.5      -0.6
+     upper_bounds      -0.1      -0.35
+ 
+ interface,
+         fork
+           analysis_driver = 'simulator_script.perl'
+           parameters_file = 'dakota_params.in'
+           results_file    = 'dakota_params.out'
+           work_directory named='workdir_jorek' directory_tag directory_save file_save
+           copy_files = 'files_for_dakota/*'
+           #aprepro
+           #deactivate active_set_vector
+         asynchronous
+           evaluation_concurrency = 16
+ 
+ responses
+   objective_functions = 1
+   numerical_gradients
+     method_source dakota
+     interval_type forward
+     fd_step_size = 1.e-5
+   no_hessians
+Basically:
+* we save the output data into <code>dakota_jorek.dat</code>
+* we do an optimisation using the Newton method with a convergence of 1.e-5 and 100 maximum steps
+* for 2 variables <code>x1</code> and <code>x2</code>, starting both at values -0.4 and -0.4
+* we use a script interface to run JOREK, namely the <code>simulator_script.perl</code>
+* we save all the working directories of Dakota as <code>workdir_jorek.##</code>
+* we request all the files from the directory <code>files_for_dakota</code>
+* we run cases in parallel when possible using 16 cores (note that the optimisation is sequential and thus poorly parallelised, however, when Dakota calculates the gradients, it needs to evaluate the JOREK code for several input values, and these can be run in parallel at least...)
+* and we collect 1 function at the end for Dakota to minimise
 
