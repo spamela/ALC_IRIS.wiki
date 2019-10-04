@@ -1,9 +1,8 @@
-== Documentation for ALC-IRIS works ==
+# Documentation for ALC-IRIS works
 <br/><br/><br/>
- just trying
- again...
 
-=== Deploying ditto at CCFE ===
+
+## Deploying ditto at CCFE
 
 Was given a VM by Codas. Address is ditto.apps.l and created a "ditto" user next to root.<br>
 psswd: ditto2echo4culham <br>
