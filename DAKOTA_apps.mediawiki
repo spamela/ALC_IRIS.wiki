@@ -5,8 +5,48 @@ On Marconi, you need to apply the following modules to get dakota:
  module load profile/eng
  module load autoload dakota
 <br/>
-
-Before I forget: useful Dakota examples and docs on the web:
+The full documentation for Dakota can be found here: [https://dakota.sandia.gov/ https://dakota.sandia.gov/].<br/>
+Also, some useful Dakota examples and docs on the web:
 [https://dakota.sandia.gov/sites/default/files/docs/6.3/html-ref/input_file_examples.html https://dakota.sandia.gov/sites/default/files/docs/6.3/html-ref/input_file_examples.html]
+<br/>
 
 === Using Dakota for a basic multi-dimentional scan ===
+In order to make a simple scan, first install JOREK wherever you are running. Then, download and unzip this example: [https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_scan.zip?raw=true https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_scan.zip?raw=true].<br/>
+In the folder <code>dakota_scan</code> you will fin several files and folders.<br/>
+First, consider the python script <code>modify_profiles.py</code>:
+ chmod +x modify_profiles.py
+ ./modify_profiles.py
+this which simply illustrates what we are doing here with Dakota. Given a JT-60SA equilibrium, based on JETTO simulations, and used by S.Futatani for pellet simulations, we scan the pedestal pressure gradient. Indeed, the pedestal profile given by JETTO is absolutely not physical (much too wide), and therefore this is a good exercise to scan both the density and temperature gradients in order to find a peeling-ballooning unstable case. In addition, the interest here is to find an equilibrium which is only slightly below the stability threshold, which will be very beneficial to S.Futatani, who needs to trigger the ELM starting from a stable equilibrium. ie. if he uses a very stable case, like the one sent by JETTO, the pellet probably won't ever trigger an ELM, but if he uses an unstable case, he will not know if the pellet triggers, since there would be a natural ELM anyway, hence, he needs to be just below the threshold.<br/>
+Anyway, when scanning the pressure gradient, this changes the edge current, and therefore the edge FFprime also needs to be modified. This can be seen in the file <code>files_for_dakota/injt60sa.template</code>, which includes flags for the variables to change:
+ rho_0       = 1.000000
+ rho_1       = 0.030000
+ rho_coef(1) = -0.440000
+ rho_coef(2) = -0.885000
+ rho_coef(3) = 0.673000
+ rho_coef(4) = CHANGE_RHO4 !0.080000
+ rho_coef(5) = CHANGE_RHO5 !0.960000
+ 
+ T_0         = 0.426600
+ T_1         = 0.006200
+ T_coef(1)   = -0.747898
+ T_coef(2)   = -0.085174
+ T_coef(3)   = 0.216169
+ T_coef(4)   = CHANGE_T4 !0.057743
+ T_coef(5)   = CHANGE_T5 !0.947335
+
+ FF_0       = 1.4
+ FF_1       = 0.0
+ FF_coef(1) = -0.4
+ FF_coef(2) = -0.8
+ FF_coef(3) = +0.2
+ FF_coef(4) = 0.005
+ FF_coef(5) = 1.005
+ FF_coef(6) = CHANGE_FF6 !-0.35
+ FF_coef(7) = CHANGE_FF7 !0.92
+ FF_coef(8) = CHANGE_FF8 !0.07
+Note that in Dakota, there is a <code>dprepro</code> code that can replace variables from your input file directly, eg. by using flags like <code>{x1}</code>. However in this case, because we want to have a smooth scan, the FFprime depends on our choice of the pressure gradients, and so we use the Dakota variables as rulers for the amplitude of our gradients. Basically, we have two Dakota variables, <code>{x1}</code> and <code>{x2}</code>, each going from 0 to 1, to scan the density and temperature gradient respectively between the two extrema plotted in <code>modify_profiles.py</code>. As seen in the JOREK wrapper script <code>simulator_script.perl</code>, the <code>{x1}</code> and <code>{x2}</code> are retrieved from Dakota using a very simple template input file <code>files_for_dakota/get_dakota_input.template</code>, then, these variables are used to scan the <code>tanh</code> width and position for the density and temperature, as
+ rho_width  = rho_width_min  + x1 * (rho_width_max  - rho_width_min)
+ T_width    = T_width_min    + x2 * (T_width_max    - T_width_min)
+ rho_position = rho_position_min  + x1 * (rho_position_max  - rho_position_min)
+ T_position   = T_position_min    + x2 * (T_position_max    - T_position_min)
+where the min/max values are chosen as the same values that give the profiles of <code>modify_profiles.py</code>. Also, since the FFprime needs to be scaled as well, we use the average of the gradient scan, <code>(x1 + x2)/2</code>, to go from a low bootstrap to a high bootstrap. This can also be seen in the file <code>simulator_script.perl</code>.
