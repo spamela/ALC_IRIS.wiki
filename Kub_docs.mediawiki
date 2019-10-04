@@ -95,7 +95,7 @@ installed Ansible on the ssh-entry point:<br/>
 <br/>
 Following from the same website, created a hosts file in a new directory <code>~/kube-cluster</code>:<br/>
 <code>~/kube-cluster/hosts</code><br/>
-containing the following groups:<br/>
+containing the following groups:
  [masters]
  master ansible_host=192.168.251.27 ansible_user=root
  
