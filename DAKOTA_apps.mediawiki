@@ -6,4 +6,7 @@ On Marconi, you need to apply the following modules to get dakota:
  module load autoload dakota
 <br/>
 
+Before I forget: useful Dakota examples and docs on the web:
+[https://dakota.sandia.gov/sites/default/files/docs/6.3/html-ref/input_file_examples.html https://dakota.sandia.gov/sites/default/files/docs/6.3/html-ref/input_file_examples.html]
+
 === Using Dakota for a basic multi-dimentional scan ===
