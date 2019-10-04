@@ -8,7 +8,7 @@ On Marconi, you need to apply the following modules to get dakota:
 The full documentation for Dakota can be found here: [https://dakota.sandia.gov/ https://dakota.sandia.gov/].<br/>
 Also, some useful Dakota examples and docs on the web:
 [https://dakota.sandia.gov/sites/default/files/docs/6.3/html-ref/input_file_examples.html https://dakota.sandia.gov/sites/default/files/docs/6.3/html-ref/input_file_examples.html]
-<br/>
+<br/><br/><br/>
 
 === Using Dakota for a basic multi-dimentional scan ===
 In order to make a simple scan, first install JOREK wherever you are running. Then, download and unzip this example: [https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_scan.zip?raw=true https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_scan.zip?raw=true].<br/>
@@ -99,7 +99,8 @@ Basically:
 The code is simply run as:
  dakota -i dakota_jorek.in -o dakota_jorek.out
 Or using the run_job SLURM script for Marconi<br/>
-After all this, you can also plot the 2D data using this simple python script <code>plot_2D_array.py</code>, which reads the <code>dakota_jorek.dat</code> file.<br/>
+After all this, you can also plot the 2D data using this simple python script <code>plot_2D_array.py</code>, which reads the <code>dakota_jorek.dat</code> file.
+<br/><br/><br/>
 
 === Running an optimisation with Dakota ===
 Here we optimise an equilibrium to ensure that we have the correct total current and bootstrap current. Since changing the edge pressure gradient changes the bootstrap current and the plasma volume and total current etc., there is no guarantee that the simple scaling of our FFprime in the above scan will result in an equilibrium that is consistent with the initial case. Download and unzip this example: [https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_optimise.zip?raw=true https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_optimise.zip?raw=true].<br/>
@@ -173,6 +174,7 @@ Basically:
 * we run cases in parallel when possible using 16 cores (note that the optimisation is sequential and thus poorly parallelised, however, when Dakota calculates the gradients, it needs to evaluate the JOREK code for several input values, and these can be run in parallel at least...)
 * and we collect 1 function at the end for Dakota to minimise
 At the end of the run, at the bottom of the file <code>dakota_jorek.out</code>, you have the best run found.
+<br/><br/><br/>
 
 === Running Dakota in chain, to optimise each equilibrium of the multi-dim scan ===
 Now, we want to combine the above Dakota utilities. There seems to be an hybrid way to run Dakota with multiple models sequentially, however, this seems to be aimed at single cases models, eg. coarse optimisation followed by precise optimisation. But I could not make it work for a multi-dim scan that produces several work-dirs, and then run the optimisation in each work dir. In the end, it seems much simpler to simply have a script that takes care of this by launching multiple dakota jobs...
