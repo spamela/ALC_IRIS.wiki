@@ -100,12 +100,14 @@ which you need to create. You can use the file example_configuration.ini in that
 This configuration looks like this:
  [Logging]
  LogFolderLocation = PATH_TO_LOG_FOLDER
- LoggingLevel = INFO<br/>
+ LoggingLevel = INFO
+ 
  [Application]
  ApplicationPort = 8888
  K8sUrl = URL_OF_K8S_MASTER_INCLUDING_INGRESS_PORT
  K8sClusterConfigFile = PATH_TO_CONFIG_FILE
- TidyFrequency = 10<br/> 
+ TidyFrequency = 10
+ 
  [Storage]
  S3Endpoint = URL_OF_S3
  S3BucketName = NAME_OF_DESIGNATED_BUCKET
@@ -115,12 +117,14 @@ This configuration looks like this:
 so, for example, if using a Minio server as in [[Piezo_with_Minio|Piezo_with_Minio]], this will need to look like this:
  [Logging]
  LogFolderLocation = /tmp
- LoggingLevel = INFO<br/>
+ LoggingLevel = INFO
+ 
  [Application]
  ApplicationPort = 8888
  K8sUrl = http://10.96.0.1
  K8sClusterConfigFile = /root/.kube/config
- TidyFrequency = 600<br/> 
+ TidyFrequency = 600
+  
  [Storage]
  S3Endpoint = http://10.106.29.176
  S3BucketName = piezo
@@ -130,12 +134,14 @@ so, for example, if using a Minio server as in [[Piezo_with_Minio|Piezo_with_Min
 or, if you are using the ECHO S3 server at STFC directly, then it would look like this:
  [Logging]
  LogFolderLocation = /tmp
- LoggingLevel = INFO<br/>
+ LoggingLevel = INFO
+ 
  [Application]
  ApplicationPort = 8888
  K8sUrl = http://10.96.0.1
  K8sClusterConfigFile = /root/.kube/config
- TidyFrequency = 600<br/> 
+ TidyFrequency = 600
+ 
  [Storage]
  S3Endpoint = http://10.106.29.176
  S3BucketName = piezo
