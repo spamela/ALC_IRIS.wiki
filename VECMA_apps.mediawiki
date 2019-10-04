@@ -6,48 +6,7 @@ Following VECMA Hackathon on 23-24 Sept 2019 at Brunell university, recording ac
 
 easyVVUQ is a tool to launch varying parameter sample scans for a given application. Similarly to Dakota, it can run to launch a blackbox code. The input and output of that blackbox application need to be adapted to the tool. The input is given as a template, including specific flags to change the values of your input variables. Whereas in Dakota the flag to point to a variable value is defined as <code>{x1}</code>, for easyVVUQ the flag is defined as <code>$x1</code>. However in Dakota you are required to do the preprocessing of the input.template by hand, in your script, in easyVVUQ this is done automatically.<br/>
 Following the tutorial, the blackbox step of the workflow is created by a perl script that handles the JOREK input/output. For example, you can use the following file <code>run_jorek.perl</code>
- #!/usr/bin/perl
- 
- use strict;
- use warnings;
- 
- # --- Arguments
- my $n_arg = $#ARGV + 1;
- my @my_args = ();
- foreach my $a(@ARGV)
- {
-   push @my_args, $a;
- }
- 
- my $jorek_dir = "/marconi_work/FUA33_ELM-UK/spamela/VECMA/jorek_test/jorek";
- my $jorek_exe = "jorek_model303";
- 
- my $jorek_bin = $jorek_dir."/".$jorek_exe;
- my $jorek_inp = $my_args[0];
- 
- my $command = $jorek_bin." < ".$jorek_inp." > jorek_output.txt 2>&1";
- my $jorek_out = `$command`;
- $jorek_out = `cat jorek_output.txt`;
- my @split_output = split("current          :",$jorek_out);
- my $split_output = $split_output[1];
- @split_output = split("icurrent  (in/out)        :",$split_output);
- $split_output = $split_output[0];
- my @get_current = split("beta_p           :",$split_output);
- my $get_current = $get_current[0];
- @get_current = split("MA",$get_current);
- $get_current = $get_current[0];
- $get_current =~ s/^\s+|\s+$//g;
- 
- my @get_volume = split("Volume           :", $split_output);
- my $get_volume = $get_volume[1];
- @get_volume = split(/\s+/, $get_volume);
- $get_volume = $get_volume[1];
- 
- my $filename = 'output.csv';
- open(my $fh, '>', $filename) or die "Could not open file '$filename' $!";
- print $fh "Volume,Current\n$get_volume,$get_current\n";
- close $fh;
-<br/>
+ wget https://github.com/spamela/ALC_IRIS/blob/master/VECMA_apps/easyvvuq_jorek_test.py
 This script expects the name of the JOREK input file as argument, ie. it is run as:
  ./run_jorek.perl intear
 and it outputs the expected CSV format for easyVVUQ. In this case, we record the volume and the current, eg. the file <code>output.csv</code>
@@ -56,11 +15,9 @@ and it outputs the expected CSV format for easyVVUQ. In this case, we record the
 <br/>
 In order to launch easyVVUQ with this script, of course you need to have the code installed, in this case in <code>/marconi_work/FUA33_ELM-UK/spamela/VECMA/jorek_test/jorek</code>, and the template input file <code>intear.template</code>:
  wget https://github.com/spamela/ALC_IRIS/blob/master/VECMA_apps/intear.template
-<br/>
 Here it is clear that we have chosen to allow the variation of three variables, <code>$R_geo_input</code>, <code>$FF_0_input</code> and <code>$T_0_input</code>.<br/>
 Finally, we launch easyVVUQ using the python script <code>easyvvuq_jorek_test.py</code>
  wget https://github.com/spamela/ALC_IRIS/blob/master/VECMA_apps/easyvvuq_jorek_test.py
-<br/>
 This is run as:
  python3 ./easyvvuq_jorek_test.py
 <br/>
