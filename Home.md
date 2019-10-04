@@ -16,7 +16,7 @@ Now one of the main goals is to do this multi-threading. Speak to J.Hollocombe a
 Still need to mount LUSTRE on it. This looks like it won't be possible though. Codas said they can't do it...<br>
 <br/><br/><br/>
 
-=== Mounting LUSTRE, see email from Shaun 16/05/19 ===
+## Mounting LUSTRE, see email from Shaun 16/05/19
 
 * See [http://wiki.lustre.org/Mounting_a_Lustre_File_System_on_Client_Nodes http://wiki.lustre.org/Mounting_a_Lustre_File_System_on_Client_Nodes] for details on how to mount
 * and [http://wiki.lustre.org/Installing_the_Lustre_Software#Lustre_Client_Software_Installation http://wiki.lustre.org/Installing_the_Lustre_Software#Lustre_Client_Software_Installation] for installation of the right sources as these are available (allegedly) in EPEL, they are free to use. <br/>
@@ -29,13 +29,13 @@ However, when trying to ping this from the ditto VM, I got nothing.
 Sent a MARVAL request to D.Robson to check if it is possible to do this (it seems LUSTRE is on a separate network, which I think is what D.Robson meant in the first place...)
 <br/><br/><br/>
 
-=== VVUQ Dakota and VECMA applications ===
+## VVUQ Dakota and VECMA applications
 Record log of activities for VVUQ using Dakota and VECMA applications.
 * [[VECMA_apps|VECMA applications]]
 * [[DAKOTA_apps|DAKOTA applications]]
 <br/><br/><br/>
 
-=== VMs at STFC ===
+## VMs at STFC
 
 Need to login at the STFC openstack to start VMs on their cluster:<br/>
 [https://openstack.stfc.ac.uk/project/instances/ https://openstack.stfc.ac.uk] <br/>
@@ -49,7 +49,7 @@ ssh -X -i KEY_NAME root@ip-address
 </code>
 <br/><br/><br/>
 
-=== Getting started with Piezo ===
+## Getting started with Piezo
 This is everything, but the most important links are these two:<br/>
 [[Kub_docs|Create a Kubernetes cluster]]<br/>
 [[Piezo_docs|Install Piezo on K8s cluster]]<br/>
