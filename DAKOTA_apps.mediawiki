@@ -50,4 +50,41 @@ Note that in Dakota, there is a <code>dprepro</code> code that can replace varia
  T_width    = T_width_min    + x2 * (T_width_max    - T_width_min)
  rho_position = rho_position_min  + x1 * (rho_position_max  - rho_position_min)
  T_position   = T_position_min    + x2 * (T_position_max    - T_position_min)
-where the min/max values are chosen as the same values that give the profiles of <code>modify_profiles.py</code>. Also, since the FFprime needs to be scaled as well, we use the average of the gradient scan, <code>(x1 + x2)/2</code>, to go from a low bootstrap to a high bootstrap. This can also be seen in the file <code>simulator_script.perl</code>.
+where the min/max values are chosen as the same values that give the profiles of <code>modify_profiles.py</code>. Also, since the FFprime needs to be scaled as well, we use the average of the gradient scan, <code>(x1 + x2)/2</code>, to go from a low bootstrap to a high bootstrap. This can also be seen in the file <code>simulator_script.perl</code>. Then, the script replaces the values in the input file, using a homemade perl script <code>files_for_dakota/my_change_file.perl</code>, and runs JOREK to get an equilibrium. It also runs a post-processing of the equilibrium to get the bootstrap current. It is important to note that the JOREK post-processing code <code>jorek.git/diagnostics/jorek2vtk.f90</code> has been modified in order to print out the maximum edge current and bootstrap current (this will be used later). Such a file can be obtained here:
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Dakota/jorek2vtk.f90
+<br/>
+Now, the Dakota input file, dakota_jorek.in is very simple:
+ 
+ environment
+   tabular_data
+     tabular_data_file = 'dakota_jorek.dat'
+ 
+ method
+   multidim_parameter_study
+     partitions = 5 5
+ 
+ model
+   single
+ 
+ variables
+   continuous_design = 2
+     descriptors       'x1'      "x2"
+     lower_bounds      0.0       0.0
+     upper_bounds      1.0       1.0
+ 
+ interface,
+         fork
+           analysis_driver = 'simulator_script.perl'
+           parameters_file = 'dakota_params.in'
+           results_file    = 'dakota_params.out'
+           work_directory named='workdir_jorek' directory_tag directory_save file_save
+           copy_files = 'files_for_dakota/*'
+           #aprepro
+           #deactivate active_set_vector
+         asynchronous
+           evaluation_concurrency = 48
+ 
+ responses
+   response_functions = 4
+   no_gradients
+   no_hessians
