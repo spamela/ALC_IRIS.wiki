@@ -114,7 +114,7 @@ Note that at this point, this tutorial website creates a new <code>ubuntu</code>
 == Deploy K8s dependencies on the hosts ==
 
 Now, we use Ansible to deploy the dependencies to be installed. Again, from that same website, create the file <code>kube-dependencies.yml</code>:
- wget https://github.com/spamela/ALC_IRIS/blob/master/Kubernetes/kube-dependencies.yml
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Kubernetes/kube-dependencies.yml
 And then ran the command<br/>
 <code>ansible-playbook -i hosts  --private-key=~/.key_stan ~/kube-cluster/kube-dependencies.yml</code><br/>
 <br/>
@@ -122,7 +122,7 @@ And then ran the command<br/>
 == Set up Master node ==
 
 Now, to set up the master node, by creating the file <code>master.yml</code>:
- wget https://github.com/spamela/ALC_IRIS/blob/master/Kubernetes/master.yml
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Kubernetes/master.yml
 And execute with the command<br/>
  ansible-playbook -i hosts  --private-key=~/.key_stan ~/kube-cluster/master.yml
 Then, by logging into the master node and executing <code>kubectl get nodes</code> should confirm that you are the master.<br/>
@@ -131,7 +131,7 @@ Then, by logging into the master node and executing <code>kubectl get nodes</cod
 == Set up the worker nodes ==
 
 Create the new file <code>workers.yml</code> with the following content:
- wget https://github.com/spamela/ALC_IRIS/blob/master/Kubernetes/workers.yml
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Kubernetes/workers.yml
 And execute the following command:<br/>
  ansible-playbook -i hosts  --private-key=~/.key_stan ~/kube-cluster/workers.yml
 Note! It may be necessary to reboot, either your master node, or your entry-node, or both, otherwise the command hangs forever when joining the nodes...<br/>
