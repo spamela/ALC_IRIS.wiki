@@ -3,20 +3,13 @@
 === Installation for Ubuntu ===
 
 Installation on Ubuntu-19.04 is a bit shifty because Docker is only up to 18.04 at the moment, but it is definitely possible, using:
-
-<code>
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add - <br/>
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable edge test" <br/>
-sudo apt-get update <br/>
-apt-cache policy docker-ce <br/>
-sudo apt-get install -y docker-ce <br/>
-</code>
-
+ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+ sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable edge test"
+ sudo apt-get update
+ apt-cache policy docker-ce
+ sudo apt-get install -y docker-ce
 and then for a simple test:
-
-<code>
-sudo docker run hello-world
-</code>
+ sudo docker run hello-world
 
 
 === Getting the output ===
@@ -26,10 +19,8 @@ Might be very trivial, but it seems most Docker tutorials are not interested in 
 Get the name of the container by using the command <br/> <code>docker ps -a</code> <br/>
 and then export to tar: <br/> <code>docker export NAME_OF_CONTAINER > output_tmp.tar</code> <br/>
 
-Much better option, copy the files you know must be there:<br/>
-<code>
-docker cp NAME_OF_CONTAINER:FILE_DIR/FILE_NAME output_tmp.txt
-</code>
+Much better option, copy the files you know must be there:
+ docker cp NAME_OF_CONTAINER:FILE_DIR/FILE_NAME output_tmp.txt
 
 
 === Docker Repository ===
