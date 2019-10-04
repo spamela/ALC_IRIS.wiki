@@ -6,10 +6,10 @@ We simulate the server as the <code>/data/</code> location:
 which will be mounted inside the Minio server.<br/>
 IMPORTANT: If you're running Minio on a real K8s cluster, you need to create the /data directory on all nodes! This will have been done if you have followed [[Kub_docs|Kub_docs]] to create the K8s cluster.<br/>
 Download example yaml file from A.Lahiff's github and launch the pod:
- wget https://raw.githubusercontent.com/alahiff/piezo/master/minio-standalone-deployment.yaml
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Minio/minio-standalone-deployment.yaml
  kubectl create -f minio-standalone-deployment.yaml
 And then launch the service (to be able to access the Minio's IP):
- wget https://raw.githubusercontent.com/alahiff/piezo/master/minio-standalone-service.yaml
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Minio/minio-standalone-service.yaml
  kubectl create -f minio-standalone-service.yaml
 Then, getting the services should return something like:
  # kubectl get svc
