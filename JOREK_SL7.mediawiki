@@ -47,6 +47,9 @@ Install JOREK:
  cd ~/jorek/
  wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/Makefile.inc.jorek
  mv Makefile.inc.jorek Makefile.inc
+ sed 's/n_tor          = 11/n_tor          = 1/g' models/model303/mod_parameters.f90 > tmp.txt
+ sed 's/n_plane        = 32/n_plane        = 1/g' tmp.txt > models/model303/mod_parameters.f90
+ rm tmp.txt 
  make -j
 <br/>
 
