@@ -107,3 +107,8 @@ or, we can get specific files since we know their location/name inside the conta
 
 Now have user login for Docker: spamela, usual passwd.<br/>
 With this, now can push container images and then run them from any other machine. Tested simple transfer from STFC VM to local Ubuntu and works fine.
+
+=== Docker image for JOREK ===
+Before doing the container, it helps at least to make sure you know how to install JOREK on SL-7.<br/>
+A simple tutorial can be [[JOREK_SL7|found here for this]].<br/>
+Based on this, we create a simple Dockerfile to build JOREK inside an SL-7 container.
