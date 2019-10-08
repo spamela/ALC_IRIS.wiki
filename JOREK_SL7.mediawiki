@@ -3,6 +3,7 @@
 === Create the SL-7 VM ===
 This can be done on the STFC openStack for example, [https://github.com/spamela/ALC_IRIS/wiki#vms-at-stfc see here] and also [[Kub_docs#Create_VMs_on_STFC_OpenStack|there]] for more details.<br/>
 Note that when logging onto an Ubuntu VM, you can use the username <code>root</code>, but this does not work for SL-7, you need to use your STFC-openStack username (spamela in my case).<br/>
+<br/>
 
 === Installing all the requirements ===
 Once you have an SL-7 VM, ssh onto it and install these packages<br/>
@@ -14,6 +15,7 @@ Once you have an SL-7 VM, ssh onto it and install these packages<br/>
  sudo yum install -y gcc-c++ gcc-gfortran gdb make lapack-devel blas-devel openmpi-devel  zlib-devel
 <br/>This makes sure the compilers are in your path:
  export PATH=/usr/lib64/openmpi/bin:$PATH
+<br/>
 
 === Install Scotch/Pastix libraries ===
 Download the Scotch and Pastix libraries:
@@ -35,6 +37,7 @@ Install Pastix:
  mv config.in.pastix config.in
  make -j
  make -j install
+<br/>
 
 === Install JOREK ===
 Download the JOREK code. Note: you need to have access to jorek for this, on request at [https://jorek.eu https://jorek.eu], and you need to create an ssh-rsa key and add it to the git ITER server:
@@ -45,6 +48,7 @@ Install JOREK:
  wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/Makefile.inc.jorek
  mv Makefile.inc.jorek Makefile.inc
  make -j
+<br/>
 
 === Run a simple JOREK test ===
 We just run the small Tearing-mode test-case:
