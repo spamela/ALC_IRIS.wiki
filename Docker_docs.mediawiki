@@ -8,8 +8,41 @@ Installation on Ubuntu-19.04 is a bit shifty because Docker is only up to 18.04 
  sudo apt-get update
  apt-cache policy docker-ce
  sudo apt-get install -y docker-ce
-and then for a simple test:
- sudo docker run hello-world
+
+=== Simple example ===
+Here we just do a very simple example using a Scientific-Linux image to run a hello-world fortran code.<br/>
+Create a directory and go there:
+ mkdir simple_fortran_example
+ cd simple_fortran_example
+and create the following files with these contents:<br/>
+'''hello_fortran.f90'''
+ program hello_fortran
+   
+   implicit none
+   
+   integer :: i, n
+   real, dimension(:), allocatable :: x
+   
+   write(*,*) "Hello fortran!"
+   write(*,*) "Reading input file."
+   
+   open(unit=101, file='hello_fortran_input.txt', status='old', action='read')
+     read(101,*) n
+     allocate(x(n))
+     read(101,*) x
+   close(101)
+   
+   do i = 1,n
+     x(i) = x(i) * 8
+   end do
+   
+   open(unit=102, file='hello_fortran_output.txt', status='replace', action='write')
+     write(102,*)x
+   close(102)
+   
+   write(*,*) "Results written."
+   
+ end program hello_fortran
 
 
 === Getting the output ===
