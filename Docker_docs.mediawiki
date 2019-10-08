@@ -9,8 +9,7 @@ Installation on Ubuntu-19.04 is a bit shifty because Docker is only up to 18.04 
  apt-cache policy docker-ce
  sudo apt-get install -y docker-ce
 
-=== Simple example ===
-Here we just do a very simple example using a Scientific-Linux image to run a hello-world fortran code.<br/>
+=== Simple Fortran Hello-World example ===
 Create a directory and go there:
  mkdir simple_fortran_example
  cd simple_fortran_example
@@ -58,7 +57,10 @@ and create the following files with these contents:<br/>
 <br/><br/>
 This is an extremely simple fortran program, you can just <code>make</code> it and then run it. It will read the file <code>hello_fortran_input.txt</code> and multiply its array by the value <code>factor</code> and print the result into a file called <code>hello_fortran_output.txt</code>.
 
-Now that we have this, we will create the Docker image for this code. Edit the file <code>Dockerfile</code> and print the following content to it:
+
+=== Creating an image and container to run the fortran code ===
+Now that we have this, we will create the Docker image for this code. Here we just do a very simple example using a Scientific-Linux image to run a hello-world fortran code.<br/>
+Edit the file <code>Dockerfile</code> and print the following content to it:
  FROM sl:7
  ENV container docker
  
@@ -82,17 +84,24 @@ Now that the image is created, you can view it by running
  # docker image ls
  REPOSITORY                                                       TAG                  IMAGE ID            CREATED             SIZE
  hello_fortran                                                    latest               842dbd1f12ac        53 seconds ago      380MB
+<br/>
+Now that we have the image, we can create/run a container from that image, by doing
+ # docker run hello_fortran
+  Hello fortran!
+  Reading input file.
+  Results written.
 
 === Getting the output ===
-
-Might be very trivial, but it seems most Docker tutorials are not interested in retrieving output from a code, at least it does not seem straight forward to do so. So far, the solution I have found is to export the whole final image after the container has run:
-
-Get the name of the container by using the command <br/> <code>docker ps -a</code> <br/>
-and then export to tar: <br/> <code>docker export NAME_OF_CONTAINER > output_tmp.tar</code> <br/>
-
-Much better option, copy the files you know must be there:
- docker cp NAME_OF_CONTAINER:FILE_DIR/FILE_NAME output_tmp.txt
-
+This above is just the printout of the container log, but if we actually want to look at the container itself, to retrieve the input/output files and anything else that was run in the container, we must first retrieve the name of the container, by doing
+ # docker ps -a
+ CONTAINER ID        IMAGE                     COMMAND                  CREATED             STATUS                     PORTS               NAMES
+ c219d20a997d        hello_fortran             "./hello_fortran"        2 minutes ago       Exited (0) 2 minutes ago                       determined_ishizaka
+and then, we can either export the entire container content like this:
+ docker export c219d20a997d > output_tmp.tar
+or, we can get specific files since we know their location/name inside the container:
+ docker cp c219d20a997d:hello_fortran_dir/hello_fortran_output.txt ./output_tmp.txt
+ cat output_tmp.txt 
+   20.0000000       18.0000000       16.0000000       14.0000000       12.0000000       12.0000000       14.0000000       16.0000000       18.0000000       20.0000000
 
 === Docker Repository ===
 
