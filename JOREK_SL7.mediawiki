@@ -5,5 +5,14 @@ This can be done on the STFC openStack for example, [https://github.com/spamela/
 Note that when logging onto an Ubuntu VM, you can use the username <code>root</code>, but this does not work for SL-7, you need to use your STFC-openStack username (spamela in my case).<br/>
 
 === Installing all the requirements ===
-Once you have an SL-7 VM, ssh onto it and install these packages:
+Once you have an SL-7 VM, ssh onto it and install these packages<br/>
+<br/>This takes care of perl language-warning printouts:
+ export LANGUAGE=en_US.UTF-8
+ export LANG=en_US.UTF-8
+ export LC_ALL=en_US.UTF-8
+<br/>This installs the required libraris and compilers:
+ sudo yum install -y gcc-c++ gcc-gfortran gdb make lapack-devel blas-devel openmpi-devel  zlib-devel
+<br/>This makes sure the compilers are in your path:
+ export PATH=/usr/lib64/openmpi/bin:$PATH
+
 
