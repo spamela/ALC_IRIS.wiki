@@ -16,9 +16,40 @@ Once you have an SL-7 VM, ssh onto it and install these packages<br/>
  export PATH=/usr/lib64/openmpi/bin:$PATH
 
 === Install Scotch/Pastix libraries ===
-Download tar files for the Scotch and Pastix libraries:<br/>
-[https://stanstash.com/.sharepoint/get_shared_file.php?x=c5c05ebba48eaf2e085f81fa96a39ba3 https://stanstash.com/.sharepoint/get_shared_file.php?x=c5c05ebba48eaf2e085f81fa96a39ba3]<br/>
-[https://stanstash.com/.sharepoint/get_shared_file.php?x=9fb1f8656de7eae92f1a4bc29190da14 https://stanstash.com/.sharepoint/get_shared_file.php?x=9fb1f8656de7eae92f1a4bc29190da14]<br/>
+Download the Scotch and Pastix libraries:
+ mkdir libs
+ cd libs
+ wget https://github.com/spamela/ALC_IRIS/raw/master/jorek_data/scotch_5.1.tar.bz
+ wget https://github.com/spamela/ALC_IRIS/raw/master/jorek_data/pastix_5.2.2.22.tar.bz
+ tar -xvzf scotch_5.1.tar.bz
+ tar -xvzf pastix_5.2.2.22.tar.bz
+Install Scotch:
+ cd ~/libs/scotch_5.1/src/
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/Makefile.inc.scotch
+ mv Makefile.inc.scotch Makefile.inc
+ make -j
+ make -j ptscotch
+Install Pastix:
+ cd ~/libs/pastix_5.2.2.22/src/
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/config.in.pastix
+ mv config.in.pastix config.in
+ make -j
+ make -j install
 
+=== Install JOREK ===
+Download the JOREK code. Note: you need to have access to jorek for this, on request at [https://jorek.eu https://jorek.eu], and you need to create an ssh-rsa key and add it to the git ITER server:
+ cd ~/
+ git clone ssh://git@git.iter.org/stab/jorek.git -b develop
+Install JOREK:
+ cd ~/jorek/
+ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/Makefile.inc.jorek
+ mv Makefile.inc.jorek Makefile.inc
+ make -j
 
-
+=== Run a simple JOREK test ===
+We just run the small Tearing-mode test-case:
+ cd ~/
+ mkdir run
+ cd run/
+ cp ~/jorek/namelist/model300/intear .
+ mpirun -np 2 ~/jorek/jorek_model300 < ./intear
