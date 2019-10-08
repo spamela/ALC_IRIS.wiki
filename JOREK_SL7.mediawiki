@@ -15,4 +15,10 @@ Once you have an SL-7 VM, ssh onto it and install these packages<br/>
 <br/>This makes sure the compilers are in your path:
  export PATH=/usr/lib64/openmpi/bin:$PATH
 
+=== Install Scotch/Pastix libraries ===
+Download tar files for the Scotch and Pastix libraries:<br/>
+[https://stanstash.com/.sharepoint/get_shared_file.php?x=c5c05ebba48eaf2e085f81fa96a39ba3 https://stanstash.com/.sharepoint/get_shared_file.php?x=c5c05ebba48eaf2e085f81fa96a39ba3]<br/>
+[https://stanstash.com/.sharepoint/get_shared_file.php?x=9fb1f8656de7eae92f1a4bc29190da14 https://stanstash.com/.sharepoint/get_shared_file.php?x=9fb1f8656de7eae92f1a4bc29190da14]<br/>
+
+
 
