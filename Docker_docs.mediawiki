@@ -79,7 +79,7 @@ This is very straight-forward. To create the image, simply run
  docker build -t hello_fortran .
 where the <code>-t hello_fortran</code> means that we are tagging this image with the name "hello_fortran".<br/>
 Now that the image is created, you can view it by running
- docker image ls
+ # docker image ls
  REPOSITORY                                                       TAG                  IMAGE ID            CREATED             SIZE
  hello_fortran                                                    latest               842dbd1f12ac        53 seconds ago      380MB
 
