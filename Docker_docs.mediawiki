@@ -111,4 +111,64 @@ With this, now can push container images and then run them from any other machin
 === Docker image for JOREK ===
 Before doing the container, it helps at least to make sure you know how to install JOREK on SL-7.<br/>
 A simple tutorial can be [[JOREK_SL7|found here for this]].<br/>
-Based on this, we create a simple Dockerfile to build JOREK inside an SL-7 container.
+Based on this, we create a simple Dockerfile to build JOREK inside an SL-7 container:
+ # --- Docker file for a JOREK installation on SL-7
+ FROM sl:7
+ ENV container docker
+ MAINTAINER Stan Pamela <stanislas.pamela@ukaea.uk>
+ 
+ # --- Packages and environment
+ RUN yum update -y
+ RUN yum install -y gcc-c++ gcc-gfortran gdb make lapack-devel blas-devel openmpi-devel zlib-devel wget perl 
+ perl-Data-Dumper
+ ENV PATH="/usr/lib64/openmpi/bin:${PATH}"
+ 
+ # --- Copy JOREK into workdir and go there.
+ # --- jorek.git is not open-source, so need to copy it directly
+ # --- ie. you need to have a version of jorek (here called just ./jorek/)
+ COPY jorek/ /jorek_working_dir/jorek/
+ ENV HOME="/jorek_working_dir"
+ 
+ # --- Download Scotch and Pastix libraries
+ WORKDIR /jorek_working_dir/libs/
+ RUN wget https://github.com/spamela/ALC_IRIS/raw/master/jorek_data/scotch_5.1.tar.bz
+ RUN wget https://github.com/spamela/ALC_IRIS/raw/master/jorek_data/pastix_5.2.2.22.tar.bz
+ RUN tar -xvzf scotch_5.1.tar.bz
+ RUN tar -xvzf pastix_5.2.2.22.tar.bz
+ 
+ # --- Install Scotch
+ WORKDIR /jorek_working_dir/libs/scotch_5.1/src/
+ RUN wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/Makefile.inc.scotch
+ RUN mv Makefile.inc.scotch Makefile.inc
+ RUN make -j
+ RUN make -j ptscotch
+ 
+ # --- Install Pastix
+ WORKDIR /jorek_working_dir/libs/pastix_5.2.2.22/src/
+ RUN wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/config.in.pastix
+ RUN mv config.in.pastix config.in
+ RUN make -j
+ RUN make -j install
+ 
+ # --- Install JOREK
+ WORKDIR /jorek_working_dir/jorek/
+ RUN wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/Makefile.inc.jorek
+ RUN mv Makefile.inc.jorek Makefile.inc
+ RUN sed 's/n_tor          = 11/n_tor          = 1/g' models/model303/mod_parameters.f90 > tmp.txt
+ RUN sed 's/n_plane        = 32/n_plane        = 1/g' tmp.txt > models/model303/mod_parameters.f90
+ RUN rm tmp.txt 
+ RUN make -j
+ 
+ # --- Run JOREK Tearing mode example
+ WORKDIR /jorek_working_dir/run/
+ RUN cp ../jorek/jorek_model303 .
+ RUN cp ../jorek/namelist/model300/intear .
+ #RUN echo "./jorek_model303 < ./intear > ./jorek_output.txt" > job.launch
+ RUN echo "mpirun -np 1 --allow-run-as-root ./jorek_model303 < ./intear > ./jorek_output.txt 2> tmp.out" > 
+ job.launch
+ RUN chmod +x ./job.launch
+ ENTRYPOINT ["/bin/bash","-c","./job.launch"]
+build this as 
+ docker build -t jorek_test .
+ docker run jorek_test
+Note I had a bit of trouble getting mpirun to work, and also to get the "<" to be accepted by Docker. Just couldn't find a way with CMD and had to use a script with an ENTRYPOINT...
