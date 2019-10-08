@@ -56,4 +56,4 @@ We just run the small Tearing-mode test-case:
  mkdir run
  cd run/
  cp ~/jorek/namelist/model300/intear .
- mpirun -np 2 ~/jorek/jorek_model300 < ./intear
+ mpirun -np 2 ~/jorek/jorek_model303 < ./intear
