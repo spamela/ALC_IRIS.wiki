@@ -15,7 +15,7 @@ Create a directory and go there:
  mkdir simple_fortran_example
  cd simple_fortran_example
 and create the following files with these contents:<br/>
-'''hello_fortran.f90'''
+<br/>'''hello_fortran.f90'''
  program hello_fortran
    
    implicit none
@@ -43,6 +43,17 @@ and create the following files with these contents:<br/>
    write(*,*) "Results written."
    
  end program hello_fortran
+<br/><br/>'''hello_fortran_input.txt'''
+ 10
+ 10.0 9.0 8.0 7.0 6.0 6.0 7.0 8.0 9.0 10.0
+<br/><br/>'''makefile'''
+ all: hello_fortran.o
+ 	gfortran -o hello_fortran hello_fortran.o
+ hello_fortran.o: hello_fortran.f90
+ 	gfortran -c -g -ffree-line-length-none hello_fortran.f90
+ clean:
+ 	rm -f hello_fortran.o hello_fortran.exe
+<br/><br/>
 
 
 === Getting the output ===
