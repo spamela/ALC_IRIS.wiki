@@ -22,6 +22,7 @@ and create the following files with these contents:<br/>
    
    integer :: i, n
    real, dimension(:), allocatable :: x
+   real*8 :: factor
    
    write(*,*) "Hello fortran!"
    write(*,*) "Reading input file."
@@ -32,8 +33,9 @@ and create the following files with these contents:<br/>
      read(101,*) x
    close(101)
    
+   factor = 2.0
    do i = 1,n
-     x(i) = x(i) * 8
+     x(i) = x(i) * factor
    end do
    
    open(unit=102, file='hello_fortran_output.txt', status='replace', action='write')
@@ -54,7 +56,32 @@ and create the following files with these contents:<br/>
  clean:
  	rm -f hello_fortran.o hello_fortran.exe
 <br/><br/>
+This is an extremely simple fortran program, you can just <code>make</code> it and then run it. It will read the file <code>hello_fortran_input.txt</code> and multiply its array by the value <code>factor</code> and print the result into a file called <code>hello_fortran_output.txt</code>.
 
+Now that we have this, we will create the Docker image for this code. Edit the file <code>Dockerfile</code> and print the following content to it:
+ FROM sl:7
+ ENV container docker
+ 
+ MAINTAINER Stan Pamela <stanislas.pamela@ukaea.uk>
+ 
+ RUN yum update -y
+ 
+ RUN yum install -y gcc-gfortran gdb make lapack-devel blas-devel
+ 
+ COPY makefile hello_fortran.f90 hello_fortran_input.txt /hello_fortran_dir/
+ 
+ WORKDIR /hello_fortran_dir/
+ 
+ RUN make
+ 
+ CMD ["./hello_fortran"]
+This is very straight-forward. To create the image, simply run
+ docker build -t hello_fortran .
+where the <code>-t hello_fortran</code> means that we are tagging this image with the name "hello_fortran".<br/>
+Now that the image is created, you can view it by running
+ docker image ls
+ REPOSITORY                                                       TAG                  IMAGE ID            CREATED             SIZE
+ hello_fortran                                                    latest               842dbd1f12ac        53 seconds ago      380MB
 
 === Getting the output ===
 
