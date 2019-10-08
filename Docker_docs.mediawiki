@@ -61,6 +61,7 @@ This is an extremely simple fortran program, you can just <code>make</code> it a
 === Creating an image and container to run the fortran code ===
 Now that we have this, we will create the Docker image for this code. Here we just do a very simple example using a Scientific-Linux image to run a hello-world fortran code.<br/>
 Edit the file <code>Dockerfile</code> and print the following content to it:
+ 
  FROM sl:7
  ENV container docker
  
