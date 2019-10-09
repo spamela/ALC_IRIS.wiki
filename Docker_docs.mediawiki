@@ -173,4 +173,8 @@ Based on this, we create a simple Dockerfile to build JOREK inside an SL-7 conta
 build this as 
  docker build -t jorek_test .
  docker run jorek_test
-Note I had a bit of trouble getting mpirun to work, and also to get the <code><</code> to be accepted by Docker. Just couldn't find a way with CMD and had to use a script with an ENTRYPOINT...
+Note I had a bit of trouble getting mpirun to work, and also to get the <code><</code> to be accepted by Docker. Just couldn't find a way with CMD and had to use a script with an ENTRYPOINT...<br/>
+
+=== DAKOTA and DOCKER together ===
+Now, let's try to integrate [[Dakota_Jorek_Docker|Dakota and Jorek together into Docker]] containers.<br/>
+[[DAKOTA_apps|See here]] for the Dakota logs.
