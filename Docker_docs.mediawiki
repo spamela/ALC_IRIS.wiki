@@ -92,6 +92,9 @@ Now that we have the image, we can create/run a container from that image, by do
   Hello fortran!
   Reading input file.
   Results written.
+IMPORTANT: if you are running a code inside the container that takes a long time, run the container in detached mode:
+ docker run -d your_image_name
+<br/>
 
 === Getting the output ===
 This above is just the printout of the container log, but if we actually want to look at the container itself, to retrieve the input/output files and anything else that was run in the container, we must first retrieve the name of the container, by doing
@@ -174,6 +177,8 @@ Based on this, we create a simple Dockerfile to build JOREK inside an SL-7 conta
 build this as 
  docker build -t jorek_test .
  docker run jorek_test
+IMPORTANT: if you are running a JOREK job that takes a long time, run the container in detached mode:
+ docker run -d jorek_test
 Note I had a bit of trouble getting mpirun to work, and also to get the <code><</code> to be accepted by Docker. Just couldn't find a way with CMD and had to use a script with an ENTRYPOINT...<br/>
 
 === DAKOTA and DOCKER together ===
