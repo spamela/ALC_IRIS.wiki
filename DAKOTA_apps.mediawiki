@@ -199,5 +199,6 @@ where we have included, inside the directory dakota_optimise/, all the necessary
 <br/>
 
 === DAKOTA and DOCKER together ===
-Now, let's try to integrate [[Docker_docs|Dakota and Jorek together into Docker]] containers.<br/>
+Now, let's try to integrate [[Dakota_Jorek_Docker|Dakota and Jorek together into Docker]] containers.<br/>
+[[Docker_docs|See here]] for the Docker logs.
 
