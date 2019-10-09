@@ -1,4 +1,5 @@
 == Basic log for what I learned with Docker so far ==
+Before starting, note that if you're going to create a lot of heavy images (typical if building on top of an OS like SL-7), then better do it on a VM at STFC that on your laptop (for memory use)...
 
 === Installation for Ubuntu ===
 
