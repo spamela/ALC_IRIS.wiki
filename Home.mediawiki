@@ -32,6 +32,8 @@ Sent a MARVAL request to D.Robson to check if it is possible to do this (it seem
 Record log of activities for VVUQ using Dakota and VECMA applications.
 * [[VECMA_apps|VECMA applications]]
 * [[DAKOTA_apps|DAKOTA applications]]
+* [[Docker_docs|Docker applications]]
+* [[Dakota_Jorek_Docker|Dakota-Jorek-Docker integration]]
 <br/><br/><br/>
 
 === VMs at STFC ===
