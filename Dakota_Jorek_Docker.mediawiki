@@ -4,3 +4,8 @@ First we create a single container that contains both Dakota and JOREK together,
 See links for previous logs [[DAKOTA_apps|on Dakota]] and [[Docker_docs|on Docker]].
 
 === Single container with both Dakota and JOREK ===
+Here again, you need to make sure you have a copy of the JOREK code.<br/>
+All the rest can be obtained from unzipping the file:
+ wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_jorek_docker.zip
+ unzip dakota_jorek_docker.zip
+which contains the Docker file, as well as the directory that contains all jorek-wrapper scripts.
