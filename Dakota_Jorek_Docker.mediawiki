@@ -23,12 +23,14 @@ As above, we first run the parameter sweep (again, make sure you have the JOREK 
  docker build -t my_tag .
  docker run -d my_tag
 Once your container is running, check it:
- docker ps -a
+ 
+ # docker ps -a
  CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                  PORTS               NAMES
  770149ad2037        my_tag              "/bin/bash -c ./job.…"   5 seconds ago       Up 3 seconds                                agitated_maxwell
 You can look at the progress by following the output file from the container:
- docker cp 770149ad2037:/jorek_working_dir/run_dakota/dakota_jorek.dat .
- cat dakota_jorek.dat 
+ 
+ # docker cp 770149ad2037:/jorek_working_dir/run_dakota/dakota_jorek.dat .
+ # cat dakota_jorek.dat 
  %eval_id interface             x1             x2  response_fn_1  response_fn_2  response_fn_3  response_fn_4 
  1            NO_ID              0              0      4.6258362            4.6      2.7620184        2.15418 
  2            NO_ID            0.5              0      4.6015063            4.6      2.8587089      2.3382459 
