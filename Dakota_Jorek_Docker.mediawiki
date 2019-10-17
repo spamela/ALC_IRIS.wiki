@@ -40,6 +40,9 @@ You can look at the progress by following the output file from the container:
  8            NO_ID            0.5              1      4.5453866            4.6      4.3107491      3.6327689 
  9            NO_ID              1              1      4.5910813            4.6      7.4712725      5.8914037 
 If you do not have these tabular values it means the runs are still ongoing. Once this run is finished, you can retrieve all the input directories to start the second phase:
- docker cp 770149ad2037:/jorek_working_dir/run_dakota/ dakota_optimise
- cd dakota_optimise/
+ wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_optimise.zip
+ unzip dakota_optimise.zip
+ docker cp 770149ad2037:/jorek_working_dir/run_dakota/ tmp
+ mv tmp/workdir_jorek.* .
+ rm -rf tmp/
  mv ../jorek/ .
