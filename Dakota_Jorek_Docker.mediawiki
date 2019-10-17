@@ -45,7 +45,7 @@ If you do not have these tabular values it means the runs are still ongoing. Onc
  
  wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_optimise.zip
  unzip dakota_optimise.zip
- docker cp 770149ad2037:/jorek_working_dir/run_dakota/ run_dakota_optimise/
+ docker cp 770149ad2037:/jorek_working_dir/run_dakota/ run_dakota_optimise
  mv dakota_optimise/Dockerfile.optimise .
  docker build -t my_tag2 -f Dockerfile.optimise .
  docker run -d my_tag2
