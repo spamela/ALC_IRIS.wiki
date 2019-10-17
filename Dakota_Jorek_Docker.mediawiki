@@ -13,3 +13,33 @@ which contains the Docker file, as well as the directory that contains all jorek
  docker build -t my_tag .
  docker run -d my_tag
 This example simply runs a sweep of two parameters (2D-scan). Now, for the more complex workflow described [[DAKOTA_apps|here]].
+
+=== Running Workflow of Dakota parameter-sweep followed by Dakota Optimisation ===
+As above, we first run the parameter sweep (again, make sure you have the JOREK code in your working directory):
+ wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_jorek_docker.zip
+ unzip dakota_jorek_docker.zip
+ cd dakota_jorek_docker
+ cp -r /location/of/jorek/ .
+ docker build -t my_tag .
+ docker run -d my_tag
+Once your container is running, check it:
+ docker ps -a
+ CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                  PORTS               NAMES
+ 770149ad2037        my_tag              "/bin/bash -c ./job.…"   5 seconds ago       Up 3 seconds                                agitated_maxwell
+You can look at the progress by following the output file from the container:
+ docker cp 770149ad2037:/jorek_working_dir/run_dakota/dakota_jorek.dat .
+ cat dakota_jorek.dat 
+ %eval_id interface             x1             x2  response_fn_1  response_fn_2  response_fn_3  response_fn_4 
+ 1            NO_ID              0              0      4.6258362            4.6      2.7620184        2.15418 
+ 2            NO_ID            0.5              0      4.6015063            4.6      2.8587089      2.3382459 
+ 3            NO_ID              1              0      4.5662093            4.6      2.2070565      1.9320102 
+ 4            NO_ID              0            0.5      4.5901075            4.6      2.9717402      2.4064875 
+ 5            NO_ID            0.5            0.5      4.5793272            4.6      3.5486975      3.0488148 
+ 6            NO_ID              1            0.5      4.5712351            4.6      3.5736773      3.1244307 
+ 7            NO_ID              0              1      4.5227703            4.6      3.7051957      2.6489542 
+ 8            NO_ID            0.5              1      4.5453866            4.6      4.3107491      3.6327689 
+ 9            NO_ID              1              1      4.5910813            4.6      7.4712725      5.8914037 
+If you do not have these tabular values it means the runs are still ongoing. Once this run is finished, you can retrieve all the input directories to start the second phase:
+ docker cp 770149ad2037:/jorek_working_dir/run_dakota/ dakota_optimise
+ cd dakota_optimise/
+ mv ../jorek/ .
