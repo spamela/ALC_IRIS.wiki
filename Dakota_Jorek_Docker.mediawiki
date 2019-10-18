@@ -43,10 +43,17 @@ You can look at the progress by following the output file from the container:
  9            NO_ID              1              1      4.5910813            4.6      7.4712725      5.8914037 
 If you do not have these tabular values it means the runs are still ongoing. Once this run is finished, you can retrieve all the input directories to start the second phase:
  
+ mkdir run_dakota_optimise
+ cd run_dakota_optimise
+ mv ../jorek .
  wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_optimise.zip
  unzip dakota_optimise.zip
- docker cp 770149ad2037:/jorek_working_dir/run_dakota/ run_dakota_optimise
+ docker cp 770149ad2037:/jorek_working_dir/run_dakota/ tmp_dir
+ mv tmp_dir/workdir_jorek.* .
+ rm -rf tmp_dir
  mv dakota_optimise/Dockerfile.optimise .
+ mv dakota_optimise/send_dakota_optimisation.perl .
  docker build -t my_tag2 -f Dockerfile.optimise .
- docker run -d my_tag2
+ ./send_dakota_optimisation.perl
+Note: you need to make sure that the tag name "my_tag2" in the file <code>send_dakota_optimisation.perl</code> corresponds to the name you used for the <code>docker build</code> command.
 
