@@ -11,13 +11,16 @@ Also, some useful Dakota examples and docs on the web:
 <br/><br/><br/>
 
 === Using Dakota for a basic multi-dimentional scan ===
-In order to make a simple scan, first install JOREK wherever you are running. Then, download and unzip this example: [https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_scan.zip?raw=true https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_scan.zip?raw=true].<br/>
-In the folder <code>dakota_scan</code> you will fin several files and folders.<br/>
+In order to make a simple scan, first install JOREK wherever you are running. Then, clone the main dakota example:
+ git clone https://github.com/spamela/ALC_IRIS.git/dakota_simple
+ cd dakota_simple
+<br/>
+In that folder you will find several files and folders.<br/>
 First, consider the python script <code>modify_profiles.py</code>:
  chmod +x modify_profiles.py
  ./modify_profiles.py
 this which simply illustrates what we are doing here with Dakota. Given a JT-60SA equilibrium, based on JETTO simulations, and used by S.Futatani for pellet simulations, we scan the pedestal pressure gradient. Indeed, the pedestal profile given by JETTO is absolutely not physical (much too wide), and therefore this is a good exercise to scan both the density and temperature gradients in order to find a peeling-ballooning unstable case. In addition, the interest here is to find an equilibrium which is only slightly below the stability threshold, which will be very beneficial to S.Futatani, who needs to trigger the ELM starting from a stable equilibrium. ie. if he uses a very stable case, like the one sent by JETTO, the pellet probably won't ever trigger an ELM, but if he uses an unstable case, he will not know if the pellet triggers, since there would be a natural ELM anyway, hence, he needs to be just below the threshold.<br/>
-Anyway, when scanning the pressure gradient, this changes the edge current, and therefore the edge FFprime also needs to be modified. This can be seen in the file <code>files_for_dakota/injt60sa.template</code>, which includes flags for the variables to change:
+Anyway, when scanning the pressure gradient, this changes the edge current, and therefore the edge FFprime also needs to be modified. This can be seen in the file <code>files_for_dakota/injt60sa.scan</code>, which includes flags for the variables to change:
  
  rho_0       = 1.000000
  rho_1       = 0.030000
