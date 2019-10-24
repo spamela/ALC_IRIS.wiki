@@ -13,7 +13,7 @@ Also, some useful Dakota examples and docs on the web:
 === Using Dakota for a basic multi-dimentional scan ===
 In order to make a simple scan, first install JOREK wherever you are running. Then, clone the main dakota example:
  git clone https://github.com/spamela/ALC_IRIS.git
- cd ALC_IRIS/dakota_simple
+ cd ALC_IRIS/Dakota/dakota_simple
 <br/>
 In that folder you will find several files and folders.<br/>
 First, consider the python script <code>modify_profiles.py</code>:
