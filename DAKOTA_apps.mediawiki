@@ -182,26 +182,12 @@ At the end of the run, at the bottom of the file <code>dakota_jorek.out</code>, 
 <br/><br/><br/>
 
 === Running Dakota in chain, to optimise each equilibrium of the multi-dim scan ===
-Now, we want to combine the above Dakota utilities. There seems to be an hybrid way to run Dakota with multiple models sequentially, however, this seems to be aimed at single cases models, eg. coarse optimisation followed by precise optimisation. But I could not make it work for a multi-dim scan that produces several work-dirs, and then run the optimisation in each work dir. In the end, it seems much simpler to simply have a script that takes care of this by launching multiple dakota jobs... For the moment, this is done simply by having this perl script:
- 
- #!/usr/bin/perl
- use strict;
- use warnings;
- 
- # --- Location
- my $workdir     = `pwd`;
- my $dakota_tmp  = `ls ./ | grep workdir_jorek`;
- my @dakota_dirs = split("\n",$dakota_tmp);
- 
- foreach my $dir (@dakota_dirs)
- {
-   print " >>> Preparing directory $dir...\n";
-   `cp -r dakota_optimise/* $dir/`;
-   `cp $dir/injt60sa.in $dir/files_for_dakota/injt60sa.template`;
-   `cd $dir ; sbatch run_job; cd $workdir`;
- }
-where we have included, inside the directory dakota_optimise/, all the necessary files. Note that these are difference from the one above, since it needs to run from an input file that does not have the flags. See file <code>dakota_optimise/simulator_script_noflags.perl</code>
-<br/>
+Now, we want to combine the above Dakota utilities. There seems to be an hybrid way to run Dakota with multiple models sequentially, however, this seems to be aimed at single cases models, eg. coarse optimisation followed by precise optimisation. But I could not make it work for a multi-dim scan that produces several work-dirs, and then run the optimisation in each work dir. In the end, it seems much simpler to have a script that takes care of this by launching multiple dakota jobs... For the moment, this is done simply with a perl script:
+ git clone https://github.com/spamela/ALC_IRIS.git
+ cd ALC_IRIS/Dakota/dakota_simple
+ cp files_for_dakota/injt60sa.scan files_for_dakota/injt60sa.template
+ dakota -i dakota_jorek.scan -o dakota_jorek.out
+ ./launch_optimisations.perl
 
 === DAKOTA and DOCKER together ===
 Now, let's try to integrate [[Dakota_Jorek_Docker|Dakota and Jorek together into Docker]] containers.<br/>
