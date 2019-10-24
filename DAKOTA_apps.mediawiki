@@ -14,7 +14,6 @@ Also, some useful Dakota examples and docs on the web:
 In order to make a simple scan, first install JOREK wherever you are running. Then, clone the main dakota example:
  git clone https://github.com/spamela/ALC_IRIS.git
  cd ALC_IRIS/Dakota/dakota_simple
-<br/>
 In that folder you will find several files and folders.<br/>
 First, consider the python script <code>modify_profiles.py</code>:
  chmod +x modify_profiles.py
@@ -101,24 +100,26 @@ Basically:
 <br/>
 The code is simply run as:
  cp files_for_dakota/injt60sa.scan files_for_dakota/injt60sa.template
- dakota -i dakota_jorek.in -o dakota_jorek.out
+ dakota -i dakota_jorek.scan -o dakota_jorek.out
 Or using the run_job SLURM script for Marconi<br/>
 After all this, you can also plot the 2D data using this simple python script <code>plot_2D_array.py</code>, which reads the <code>dakota_jorek.dat</code> file.
 <br/><br/><br/>
 
 === Running an optimisation with Dakota ===
-Here we optimise an equilibrium to ensure that we have the correct total current and bootstrap current. Since changing the edge pressure gradient changes the bootstrap current and the plasma volume and total current etc., there is no guarantee that the simple scaling of our FFprime in the above scan will result in an equilibrium that is consistent with the initial case. Download and unzip this example: [https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_optimise.zip?raw=true https://github.com/spamela/ALC_IRIS/blob/master/Dakota/dakota_optimise.zip?raw=true].<br/>
-In the folder <code>dakota_optimise</code> you will fin several files and folders.<br/>
-Here the <code>simulator_script.perl</code> is very similar, except that it will only change the FFprime. Again, there are two parameters, <code>x1</code> and <code>x2</code>, for the global current profile and the edge current respectively. However, in the JOREK template, we have three parameters:
+Here we optimise an equilibrium to ensure that we have the correct total current and bootstrap current. Since changing the edge pressure gradient changes the bootstrap current and the plasma volume and total current etc., there is no guarantee that the simple scaling of our FFprime in the above scan will result in an equilibrium that is consistent with the initial case. Clone the example if you haven't alread:
+ git clone https://github.com/spamela/ALC_IRIS.git
+ cd ALC_IRIS/Dakota/dakota_simple
+In there you will fin several files and folders.<br/>
+Again, there are two parameters, <code>x1</code> and <code>x2</code>, for the global current profile and the edge current respectively. However, in the JOREK template, we do not have any FLAG values, like <code>CHANGE_FF1</code>. The reason for this is that this optimisation is aimed at optimising a given JOREK input file. For example, a file that was previously produced by a dakota scan, and which therefore does not have any flag. Nevertheless, the values of the FFprime function that will be changed are the following:
  
  FF_0       = 1.4
  FF_1       = 0.0
- FF_coef(1) = CHANGE_FF1 !-0.4
- FF_coef(2) = CHANGE_FF2 !-0.8
+ FF_coef(1) = TO_BE_CHANGED !-0.4
+ FF_coef(2) = TO_BE_CHANGED !-0.8
  FF_coef(3) = +0.2
  FF_coef(4) = 0.005
  FF_coef(5) = 1.005
- FF_coef(6) = CHANGE_FF6 !-0.35
+ FF_coef(6) = TO_BE_CHANGED !-0.35
  FF_coef(7) = 0.92
  FF_coef(8) = 0.07
 The first two are controlled by <code>x1</code> to change the global current. In the <code>simulator_script.perl</code>, the sum of <code>FF_coef(1)+FF_coef(2)+FF_coef(3)</code> is always kept to be -1. These parameters are a polynomial that looks like
@@ -126,8 +127,8 @@ The first two are controlled by <code>x1</code> to change the global current. In
 hence by keeping the sum to -1, we ensure the FFprime always goes from FF_0 (at psi=0) to 0 (at psi=1). So, for example, if FF_coef(1)=-1 and the other two are zero, you have a linear slope of the current, and if instead, you have FF_coef(2)=-1 and the other two are zero, you have a downward parabola in current, which will result in much more total current in the plasma. This is how we control the global current.<br/>
 The third parameter is the amplitude of the edge current, which is controlled by <code>x2</code>, to make sure the edge current is close to the bootstrap current.<br/>
 As seen at the end of the <code>simulator_script.perl</code>, we output a single function that needs to be minimised:
- F = (current - target_current)**2 / target_current**2 + (j_edge - 1.2*j_boot)**2 / (1.2*j_boot)**2
-In other words, by minimising this function, we make sure the total current converges to the target current we set as input, and likewise we make sure the edge current converges to 120% of the bootstrap current for that corresponding equilibrium.<br/>
+ F = 100.0*(current - target_current)**2 / target_current**2 + (j_edge - 1.2*j_boot)**2 / (1.2*j_boot)**2
+In other words, by minimising this function, we make sure the total current converges to the target current we set as input, and likewise we make sure the edge current converges to 120% of the bootstrap current for that corresponding equilibrium. Note that we have a factor 100 for the current, because changing the current profile has less effect than actually changing the edge current. But this value can be adjusted at will of course.<br/>
 Here again, the dakota input file <code>dakota_jorek.in</code> is very simple:
  
  environment
