@@ -110,7 +110,7 @@ Here we optimise an equilibrium to ensure that we have the correct total current
  git clone https://github.com/spamela/ALC_IRIS.git
  cd ALC_IRIS/Dakota/dakota_simple
 In there you will fin several files and folders.<br/>
-Again, there are two parameters, <code>x1</code> and <code>x2</code>, for the global current profile and the edge current respectively. However, in the JOREK template, we do not have any FLAG values, like <code>CHANGE_FF1</code>. The reason for this is that this optimisation is aimed at optimising a given JOREK input file. For example, a file that was previously produced by a dakota scan, and which therefore does not have any flag. Nevertheless, the values of the FFprime function that will be changed are the following:
+Again, there are two parameters, <code>x1</code> and <code>x2</code>, for the global current profile and the edge current respectively. However, in the JOREK template, we do not have any FLAG values, like <code>CHANGE_FF1</code>. The reason for this is that this optimisation is aimed at optimising a given JOREK input file. For example, a file that was previously produced by a dakota scan, and which therefore does not have any flag. Nevertheless, the values of the FFprime function that will be changed by <code>simulator_script.perl</code> are the following:
  
  FF_0       = 1.4
  FF_1       = 0.0
