@@ -168,21 +168,6 @@ Also, a very useful test to check RBAC is working properly on your K8s cluster i
      args:
      - sleep
      - "1000000"
-test code:
-<code>
-apiVersion: v1
-kind: Pod
-metadata:
-  name: test
-spec:
-  serviceAccountName: spark
-  containers:
-  - name: test
-    image: alpine
-    args:
-    - sleep
-    - "1000000"
-</code>
 and then applying it with
  kubectl apply -f test-rbac.yaml
 once the pod is running, you need to install <code>kubectl</code> on it, using the following commands:
