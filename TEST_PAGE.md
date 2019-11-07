@@ -227,6 +227,6 @@ docker run -d jorek_test
 ```
 Note I had a bit of trouble getting mpirun to work, and also to get the `<` to be accepted by Docker. Just couldn't find a way with CMD and had to use a script with an ENTRYPOINT...<br/>
 
-=== DAKOTA and DOCKER together ===
+### DAKOTA and DOCKER together
 Now, let's try to integrate [[Dakota and Jorek together into Docker|Dakota\_Jorek\_Docker]] containers.<br/>
 [[See here|DAKOTA\_apps]] for the Dakota logs.
