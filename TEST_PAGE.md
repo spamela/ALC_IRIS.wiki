@@ -108,135 +108,198 @@ The spark-rbac.yaml seems wrong to me. Piezo needs to have access to sparkapplic
 ```
 should be added to the file, like this: [[spark-rbac.yaml|new-spark-rbac-file]], and the Piezo app should be deployed with the corresponding `serviceAccountName: spark` (see below).<br/><br/>
 To see your Spark Pod, you can run
- # kubectl get pods --namespace=spark-operator
+
+```
+# kubectl get pods --namespace=spark-operator
  NAME                                           READY   STATUS    RESTARTS   AGE
  quaffing-lion-sparkoperator-7fc78fc586-87ldz   1/1     Running   0          2d20h
+```
 <br/>
 
-=== Connecting Piezo to a data server ===
+### Connecting Piezo to a data server
 In order to access data, the Piezo app needs to connect to an S3 server. This can be done in two ways:<br/>
-* [[Piezo_with_Minio|using a Minio server]]
-* [[Piezo_with_ECHO|using the STFC ECHO server|]]
+* [[using a Minio server|Piezo\_with\_Minio]]
+* [[using the STFC ECHO server|Piezo\_with\_ECHO]]
 <br/>
 
-=== The Piezo Configuration file ===
+### The Piezo Configuration file
 The credentials of the S3 server Piezo connects to are inside the file
- ~/piezo/piezo_web_app/PiezoWebApp/configuration.ini
+
+```
+~/piezo/piezo_web_app/PiezoWebApp/configuration.ini
+```
 which you need to create. You can use the file example_configuration.ini in that same directory, or the file from A.Lahiff:
- cd ~/piezo/piezo_web_app/PiezoWebApp/
- wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/configuration.ini
+
+```
+cd ~/piezo/piezo_web_app/PiezoWebApp/
+wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/configuration.ini
+```
 This configuration looks like this:
+
+```
+[Logging]
+LogFolderLocation = PATH_TO_LOG_FOLDER
+LoggingLevel = INFO
+
+[Application]
+ApplicationPort = 8888
+K8sUrl = URL_OF_K8S_MASTER_INCLUDING_INGRESS_PORT
+K8sClusterConfigFile = PATH_TO_CONFIG_FILE
+TidyFrequency = 10
+
+[Storage]
+S3Endpoint = URL_OF_S3
+S3BucketName = NAME_OF_DESIGNATED_BUCKET
+S3KeysSecret = NAME_OF_SECRET_CONTAINING_S3_KEYS
+SecretsDir = /etc/secrets/
+TempUrlExpirySeconds = 600
+```
+so, for example, if using a Minio server as in [[Piezo\_with\_Minio|Piezo\_with\_Minio]], this will need to look like this:
+
+```
+[Logging]
+LogFolderLocation = /tmp
+LoggingLevel = INFO
+
+[Application]
+ApplicationPort = 8888
+K8sUrl = http://10.96.0.1
+K8sClusterConfigFile = /root/.kube/config
+TidyFrequency = 600
  
- [Logging]
- LogFolderLocation = PATH_TO_LOG_FOLDER
- LoggingLevel = INFO
- 
- [Application]
- ApplicationPort = 8888
- K8sUrl = URL_OF_K8S_MASTER_INCLUDING_INGRESS_PORT
- K8sClusterConfigFile = PATH_TO_CONFIG_FILE
- TidyFrequency = 10
- 
- [Storage]
- S3Endpoint = URL_OF_S3
- S3BucketName = NAME_OF_DESIGNATED_BUCKET
- S3KeysSecret = NAME_OF_SECRET_CONTAINING_S3_KEYS
- SecretsDir = /etc/secrets/
- TempUrlExpirySeconds = 600
-so, for example, if using a Minio server as in [[Piezo_with_Minio|Piezo_with_Minio]], this will need to look like this:
- 
- [Logging]
- LogFolderLocation = /tmp
- LoggingLevel = INFO
- 
- [Application]
- ApplicationPort = 8888
- K8sUrl = http://10.96.0.1
- K8sClusterConfigFile = /root/.kube/config
- TidyFrequency = 600
-  
- [Storage]
- S3Endpoint = http://10.106.29.176
- S3BucketName = piezo
- S3KeysSecret = local-minio
- SecretsDir = /etc/secrets/
- TempUrlExpirySeconds = 600
+[Storage]
+S3Endpoint = http://10.106.29.176
+S3BucketName = piezo
+S3KeysSecret = local-minio
+SecretsDir = /etc/secrets/
+TempUrlExpirySeconds = 600
+```
 or, if you are using the ECHO S3 server at STFC directly, then it would look like this:
- 
- [Logging]
- LogFolderLocation = /tmp
- LoggingLevel = INFO
- 
- [Application]
- ApplicationPort = 8888
- K8sUrl = http://10.96.0.1
- K8sClusterConfigFile = /root/.kube/config
- TidyFrequency = 600
- 
- [Storage]
- S3Endpoint = http://10.106.29.176
- S3BucketName = piezo
- S3KeysSecret = local-minio
- SecretsDir = /etc/secrets/
- TempUrlExpirySeconds = 600
+
+```
+[Logging]
+LogFolderLocation = /tmp
+LoggingLevel = INFO
+
+[Application]
+ApplicationPort = 8888
+K8sUrl = http://10.96.0.1
+K8sClusterConfigFile = /root/.kube/config
+TidyFrequency = 600
+
+[Storage]
+S3Endpoint = http://10.106.29.176
+S3BucketName = piezo
+S3KeysSecret = local-minio
+SecretsDir = /etc/secrets/
+TempUrlExpirySeconds = 600
+```
 Note that we used a longer than default cleanup of 10min instead of 10s, which is better for development...<br/>
 After you've created the config file, you need to deploy it on K8s:
- cd ~/piezo/piezo_web_app/PiezoWebApp/
- kubectl create configmap piezo-web-app-config --from-file=configuration.ini
+
+```
+cd ~/piezo/piezo_web_app/PiezoWebApp/
+kubectl create configmap piezo-web-app-config --from-file=configuration.ini
+```
 <br/>
 
-=== The Piezo Validation File ===
+### The Piezo Validation File
 After that, you need to create the file
- ~/piezo/piezo_web_app/PiezoWebApp/validation_rules.json
-which can be based on either the <code>example_validation_rules.json</code> file in the same directory, or the file from A.Lahiff:
- wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/validation_rules.json
+
+```
+~/piezo/piezo_web_app/PiezoWebApp/validation_rules.json
+```
+which can be based on either the `example_validation_rules.json` file in the same directory, or the file from A.Lahiff:
+
+```
+wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/validation_rules.json
+```
 There are a lot of details in that file, but the most important ones are the docker images for the Piezo and Spark containers, which you should change. ie. replace all instances of alahiff with spamela2, or whatever your docker login is. Then, you can create the file on K8s:
- cd ~/piezo/piezo_web_app/PiezoWebApp/
- kubectl create configmap validation-rules --from-file=validation_rules.json
+
+```
+cd ~/piezo/piezo_web_app/PiezoWebApp/
+kubectl create configmap validation-rules --from-file=validation_rules.json
+```
 <br/>
 
-=== Deploying Piezo ===
-In order to deploy Piezo, you need two files. Presumably, these could be combined, but the second one was made by A.Lahiff, who found that there were some extra things needed if using a proper cluster (not with Harbour, as advised by Tesela). These two files are:<br/>
- wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/piezo-deploy-svc.yaml
- wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/piezo-extras.yaml
+### Deploying Piezo
+In order to deploy Piezo, you need two files. Presumably, these could be combined, but the second one was made by A.Lahiff, who found that there were some extra things needed if using a proper cluster (not with Harbour, as advised by Tesela). These two files are:
+
+```
+wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/piezo-deploy-svc.yaml
+wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/piezo-extras.yaml
+```
 You will need to update some of the details in these files:<br/>
-'''a)''' you need to use the correct docker login, ie. replace <code>spamela2</code> with yours.<br/>
-'''b)''' you need to use the correct node-name, ie. replace <code>stank8smaster</code> with whichever node name you want to use. You can list the node names by running <code>kubectl get nodes</code> but I have never tried with one of the worker nodes, I am not sure it matters.<br/>
-It is important that the service account name <code>serviceAccountName: spark</code> is very important, since Piezo needs to be able to send spark jobs, and by definition, check jobs on other pods/nodes. This was omitted in the wiki docs of Piezo, because most of the developments/tests were done on fake K8s clusters, which often do not care if a "default" namespace application looks at other pods (ie. less security requirements). But on a real K8s cluster, this is not allowed, and thus the correct service account must be used. Note that the service account "spark" is the one created by the file <code>~/piezo/Kubernetes/spark-rbac.yaml</code>.<br/>
+**a)** you need to use the correct docker login, ie. replace `spamela2` with yours.<br/>
+**b)** you need to use the correct node-name, ie. replace `stank8smaster` with whichever node name you want to use. You can list the node names by running `kubectl get nodes` but I have never tried with one of the worker nodes, I am not sure it matters.<br/>
+It is important that the service account name `serviceAccountName: spark` is very important, since Piezo needs to be able to send spark jobs, and by definition, check jobs on other pods/nodes. This was omitted in the wiki docs of Piezo, because most of the developments/tests were done on fake K8s clusters, which often do not care if a "default" namespace application looks at other pods (ie. less security requirements). But on a real K8s cluster, this is not allowed, and thus the correct service account must be used. Note that the service account "spark" is the one created by the file <code>~/piezo/Kubernetes/spark-rbac.yaml</code>.<br/>
 You can deploy these with:
- kubectl create -f piezo-deploy-svc.yaml
+
+```
+kubectl create -f piezo-deploy-svc.yaml
+```
 wait until the corresponding pod is running...
- kubectl create -f piezo-extras.yaml
+
+```
+kubectl create -f piezo-extras.yaml
+```
 Once the pods are running, you should be able to see your Piezo service:
- # kubectl get svc piezo-app-service
+
+```
+# kubectl get svc piezo-app-service
  NAME                TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
  piezo-app-service   ClusterIP   10.108.21.5   <none>        8888/TCP   21m
+```
 which you can test by running:
- # curl http://10.108.21.5:8888/piezo/
+
+```
+# curl http://10.108.21.5:8888/piezo/
  {"status": "success", "data": {"running": "true"}}
+```
 where obviously you need to replace the IP with that of your service.
 <br/>
 
-===Getting Job List===
+### Getting Job List
 One of the basic commands for Piezo is to get a list of currently running jobs, which can also be done using curl:
- # curl -X GET -H "Content-Type: application/json" -d '{}' http://10.100.205.6:8888/piezo/getjobs
+
+```
+# curl -X GET -H "Content-Type: application/json" -d '{}' http://10.100.205.6:8888/piezo/getjobs
  {"status": "success", "data": {"message": "Found 0 spark jobs", "spark_jobs": {}}}
-where obviously you should use the piezo-service IP (you can get it by running <code>kubectl get svc</code>)
+```
+where obviously you should use the piezo-service IP (you can get it by running `kubectl get svc`)
 <br/>
 
-===Sending a Job===
-If using Minio as the S3 server, as explained in [[Piezo_with_Minio|Piezo_with_Minio]], then a simple job execution can be done by running the following commands:
- wget https://raw.githubusercontent.com/ukaea/piezo/2544c9176b5d93b6c0af4103d97674c30a41ab6b/SystemTests/roles/example_scripts/files/pi.py
- ./mc cp pi.py minioname/piezobucket/inputs/
-where obviously you should have set up <code>minioname</code> and <code>piezobucket</code> accordingly with the <code>configuration.ini</code> file of piezo. Then, you can create a .json file which includes all your parameters, for example, <code>demo-pi.json</code>:
- wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/demo-pi.json
+### Sending a Job
+If using Minio as the S3 server, as explained in [[Piezo\_with\_Minio|Piezo\_with\_Minio]], then a simple job execution can be done by running the following commands:
+
+```
+wget https://raw.githubusercontent.com/ukaea/piezo/2544c9176b5d93b6c0af4103d97674c30a41ab6b/SystemTests/roles/example_scripts/files/pi.py
+./mc cp pi.py minioname/piezobucket/inputs/
+```
+where obviously you should have set up `minioname` and `piezobucket` accordingly with the `configuration.ini` file of piezo. Then, you can create a .json file which includes all your parameters, for example, `demo-pi.json`:
+
+```
+wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Piezo/demo-pi.json
+```
 Then, you can launch this job as
- curl -X POST -H "Content-Type: application/json" -d@demo-pi.json http://10.100.205.6:8888/piezo/submitjob
+
+```
+curl -X POST -H "Content-Type: application/json" -d@demo-pi.json http://10.100.205.6:8888/piezo/submitjob
+```
 get the corresponding job-name using
- curl -X GET -H "Content-Type: application/json" -d '{}' http://10.100.205.6:8888/piezo/getjobs
+
+```
+curl -X GET -H "Content-Type: application/json" -d '{}' http://10.100.205.6:8888/piezo/getjobs
+```
 and follow the log using
- curl -X GET -H "Content-Type: application/json" -d '{}' http://10.100.205.6:8888/piezo/getjobs
+
+```
+curl -X GET -H "Content-Type: application/json" -d '{}' http://10.100.205.6:8888/piezo/getjobs
+```
 Once the job has finished, you can also check the job outputs with:
- ./mc ls myminio/piezobucket/outputs
- ./mc ls myminio/piezobucket/outputs/python-pi-XXXX/
+
+```
+./mc ls myminio/piezobucket/outputs
+./mc ls myminio/piezobucket/outputs/python-pi-XXXX/
+```
 where you should use the appropriate job name.
