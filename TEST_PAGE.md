@@ -123,7 +123,7 @@ sudo apt install ansible
 Following from the same website, created a hosts file in a new directory <code>~/kube-cluster</code>:
 
 ```
-<code>~/kube-cluster/hosts</code>
+~/kube-cluster/hosts
 ```
 containing the following groups:
 
@@ -140,7 +140,7 @@ ansible_python_interpreter=/usr/bin/python3
 ```
 <br/>
 where we have used our three STFC K8s IP addresses.<br/>
-Note that at this point, this tutorial website creates a new `ubuntu` user with sudo rights. The argument is that then there's less risk that `sodu` things will be done by mistake. But if the user has sudo rights anyway, not sure there is much point. So the rest is just done as `root` instead.<br/>
+Note that at this point, this tutorial website creates a new <code>ubuntu</code> user with sudo rights. The argument is that then there's less risk that <code>sudo</code> things will be done by mistake. But if the user has sudo rights anyway, not sure there is much point. So the rest is just done as <code>root</code> instead.<br/>
 <br/>
 
 ## Deploy K8s dependencies on the hosts
