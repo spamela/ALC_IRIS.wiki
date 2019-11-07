@@ -79,6 +79,7 @@ It turns out that you do need a specific security rule for K8s clusters. The nod
  TCP     10255       Read-Only Kubelet API
 ```
 <br/>
+
 ```
  Slave Nodes:
  TCP     10250       Kubelet API
