@@ -59,7 +59,7 @@ This is everything, but the most important links are these two:<br/>
 First need to get to grips with basic cloud computing:<br/>
 * **OpenStack** [https://en.wikipedia.org/wiki/OpenStack](https://en.wikipedia.org/wiki/OpenStack)<br/>This is the basic technology to give you access to clusters. The one we use at the moment is the STFC OpenStack [https://openstack.stfc.ac.uk](https://openstack.stfc.ac.uk) which enables you to create VMs. Then you can either create a large VM and set up a virtual Kubernetes cluster on it (eg. minikube), or you can create several VMs and then join them together into a real Kubernetes cluster. Login at STFC OpenStack is spamela, usual password.
 * **Docker** [https://en.wikipedia.org/wiki/Docker_(software)](https://en.wikipedia.org/wiki/Docker_(software))<br/>Docker is the containerization tool.
-** Official tutorial: [https://docs.docker.com/get-started/](https://docs.docker.com/get-started/)
+* * Official tutorial: [https://docs.docker.com/get-started/](https://docs.docker.com/get-started/)
 ** [[My own Docker learning logs|Docker_docs]]
 * **Kubernetes** [https://en.wikipedia.org/wiki/Kubernetes](https://en.wikipedia.org/wiki/Kubernetes) and tutorial: [https://kubernetes.io/docs/tutorials/](https://kubernetes.io/docs/tutorials/)
 ** Tutorial to deploy K8s on a set of machines (to try with a set of VMs on STFC) [https://www.marcolancini.it/2019/blog-deploy-kubernetes-lab/#option-3---deploy-a-multi-node-production-ready-kubernetes-cluster](https://www.marcolancini.it/2019/blog-deploy-kubernetes-lab/#option-3---deploy-a-multi-node-production-ready-kubernetes-cluster)
