@@ -75,21 +75,17 @@ Now, the Dakota input file, dakota_jorek.in is very simple:
 ```
 environment
   tabular_data
-    tabular_data_file = 'dakota_jorek.dat'
-
+    tabular_data_file = 'dakota_jorek.dat'<br/>
 method
   multidim_parameter_study
-    partitions = 5 5
-
+    partitions = 5 5<br/>
 model
-  single
-
+  single<br/>
 variables
   continuous_design = 2
     descriptors       'x1'      "x2"
     lower_bounds      0.0       0.0
-    upper_bounds      1.0       1.0
-
+    upper_bounds      1.0       1.0<br/>
 interface,
         fork
           analysis_driver = 'simulator_script.perl'
@@ -98,8 +94,7 @@ interface,
           work_directory named='workdir_jorek' directory_tag directory_save file_save
           copy_files = 'files_for_dakota/*'
         asynchronous
-          evaluation_concurrency = 48
-
+          evaluation_concurrency = 48<br/>
 responses
   response_functions = 4
   no_gradients
