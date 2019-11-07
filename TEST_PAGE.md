@@ -36,7 +36,8 @@ It is important to note that the parameter `replicas=2` is quite important. This
 ### Running easyVVUQ-QCGPJ
 
 The VECMA tool easyVVUQ runs your application in serial mode. It just creates the run-dirs with the appropriate input files and then runs each job one after the other. The QCG Pilot-Job (QCG-PJ) is designed to run applications like easyVVUQ in parallel, based on the SLURM scheduler. It has been integrated with easyVVUQ and a tutorial is available to show a simple example for this.<br/>
-However, the official [https://github.com/vecma-project/VECMAtk/blob/master/tutorials/M12/easyvvuq-qcgpj/guide/EasyVVUQ%20%26%20QCGPJ%20-%20Tutorial.md](EasyVVUQ-QCGPJ tutorial) does not work properly (problems with python dependencies probably). Instead, to run easyvvuq-qcgpj, run the following to install directly the latest version of the tutorial:
+However, the official [EasyVVUQ Tutorial](https://github.com/vecma-project/VECMAtk/blob/master/tutorials/M12/easyvvuq-qcgpj/guide/EasyVVUQ%20%26%20QCGPJ%20-%20Tutorial.md)
+ [https://github.com/vecma-project/VECMAtk/blob/master/tutorials/M12/easyvvuq-qcgpj/guide/EasyVVUQ%20%26%20QCGPJ%20-%20Tutorial.md](EasyVVUQ-QCGPJ tutorial) does not work properly (problems with python dependencies probably). Instead, to run easyvvuq-qcgpj, run the following to install directly the latest version of the tutorial:
 ```
 git clone https://github.com/vecma-project/EasyVVUQ-QCGPJ.git
 cd EasyVVUQ-QCGPJ/
