@@ -93,7 +93,7 @@ However, this is for the nodes, not for the pods. For the pods, you need the K8s
  Ingress        IPv4    UDP     8285    0.0.0.0/0
  Ingress        IPv4    UDP     8472    0.0.0.0/0
 ```
-After doing this, the DNS busybox test (see [[DNS_tests_on_K8s|DNS tests on K8s]]) worked perfectly:
+After doing this, the DNS busybox test (see [[DNS tests on K8s|DNS\_tests\_on\_K8s]]) worked perfectly:
 
 ```
 # kubectl exec -ti busybox -- nslookup kubernetes.default
