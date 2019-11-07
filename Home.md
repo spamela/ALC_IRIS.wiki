@@ -40,7 +40,7 @@ Record log of activities for VVUQ using Dakota and VECMA applications.
 ### VMs at STFC
 
 Need to login at the STFC openstack to start VMs on their cluster:<br/>
-[https://openstack.stfc.ac.uk/project/instances/](https://openstack.stfc.ac.uk) <br/>
+[https://openstack.stfc.ac.uk](https://openstack.stfc.ac.uk/project/instances/) <br/>
 username spamela, usual passwd.<br/>
 There, you can create VMs with floating IP's and then ssh onto them.<br/>
 Careful, we have shared rights for the whole CCFE group. This means I can delete any VM if I wish to! At the moment, it's only A.Lahiff running there, so don't touch anything that's not yours!!! <br/>
