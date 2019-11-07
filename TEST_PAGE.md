@@ -72,7 +72,6 @@ wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/Dakota/jorek2vtk.
 ```
 <br/>
 Now, the Dakota input file, dakota_jorek.in is very simple:
-
 ```
 environment
   tabular_data
