@@ -18,8 +18,6 @@ snap install microk8s --classic
 In other words, there is no production version of Piezo that can run on a real K8s cluster at the moment...
 
 ## Deploying Piezo on a K8s cluster
-
-<br/>
 Based on A.Lahiff's log [https://github.com/alahiff/piezo](https://github.com/alahiff/piezo), we deploy the minimal requirements for a development version of Piezo.<br/>
 Obviously before doing any of this, you need access to a K8s cluster, eg. on STFC OpenStack. Please see [[Kub\_docs|Kub\_docs]]
 <br/>
