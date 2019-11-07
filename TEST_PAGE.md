@@ -1,6 +1,6 @@
 ## Documentation for ALC-IRIS works
 <br/><br/><br/>
-[[TEST PAGE|TEST_PAGE]]
+[[TEST PAGE|TEST\_PAGE]]
 
 ### Deploying ditto at CCFE
 
@@ -31,10 +31,10 @@ Sent a MARVAL request to D.Robson to check if it is possible to do this (it seem
 
 ### VVUQ Dakota and VECMA applications
 Record log of activities for VVUQ using Dakota and VECMA applications.
-* [[VECMA applications|VECMA_apps]]
-* [[DAKOTA applications|DAKOTA_apps]]
-* [[Docker applications|Docker_docs]]
-* [[Dakota-Jorek-Docker integration|Dakota_Jorek_Docker]]
+* [[VECMA applications|VECMA\_apps]]
+* [[DAKOTA applications|DAKOTA\_apps]]
+* [[Docker applications|Docker\_docs]]
+* [[Dakota-Jorek-Docker integration|Dakota\_Jorek\_Docker]]
 <br/><br/><br/>
 
 ### VMs at STFC
