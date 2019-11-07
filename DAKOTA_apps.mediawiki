@@ -1,3 +1,8 @@
+=== Web Front-end for Dakota containers ===
+Here is the log that describes the work done to develop a web front-end to launch Dakota containers running images of codes: [[Dakota_Web_Front|Dakota web front-end]].
+<br/><br/><br/>
+
+
 === Installing Dakota ===
 Dakota seems to be available on most architectures.<br/>
 On freia machines at CCFE, simply load the dakota module: <code>module load dakota</code>.<br/>
