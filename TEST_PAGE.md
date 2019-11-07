@@ -211,7 +211,7 @@ kubectl get deployments --all-namespaces
 <br/>
 
 ## Testing RBAC Roles
-Also, a very useful test to check RBAC is working properly on your K8s cluster is to follow [thi blog])https://medium.com/@rschoening/read-only-access-to-kubernetes-cluster-fcf84670b698). Basically, it just runs a pod on the cluster, and then tries to do a "get pods" from that pod, to check that the service-account of the pod has access to other namespaces. You can do this very easily by having the file `test-rbac.yaml` with the content:
+Also, a very useful test to check RBAC is working properly on your K8s cluster is to follow [thi blog](https://medium.com/@rschoening/read-only-access-to-kubernetes-cluster-fcf84670b698). Basically, it just runs a pod on the cluster, and then tries to do a "get pods" from that pod, to check that the service-account of the pod has access to other namespaces. You can do this very easily by having the file `test-rbac.yaml` with the content:
 
 ```
 apiVersion: v1
@@ -239,7 +239,7 @@ kubectl exec test apk add curl
 kubectl exec test -- curl -o /bin/kubectl https://storage.googleapis.com/kubernetes-release/release/v1.12.0/bin/linux/amd64/kubectl
 kubectl exec test -- chmod +x /bin/kubectl
 ```
-Note that this pod is running with the serviceAccount `spark`, which can simply be linked to the Roles following what is done in Piezo. ie. see [[Piezo\_docs#Spark|Piezo\_docs#Spark]], or simply create your own ServiceAccount following [the blog](https://medium.com/@rschoening/read-only-access-to-kubernetes-cluster-fcf84670b698).<br/>
+Note that this pod is running with the serviceAccount `spark`, which can simply be linked to the Roles following what is done in Piezo (ie. see [[Piezo\_docs#Spark|Piezo\_docs#Spark]], or simply create your own ServiceAccount following [the blog](https://medium.com/@rschoening/read-only-access-to-kubernetes-cluster-fcf84670b698)).<br/>
 Once the RBAC role has been set for the ServiceAccount <code>spark</code>, you can get pods from inside that pods, using the command:
 
 ```
