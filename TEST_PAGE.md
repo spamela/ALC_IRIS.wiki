@@ -120,8 +120,8 @@ sudo apt update
 sudo apt install ansible
 ```
 <br/>
-Following from the same website, created a hosts file in a new directory `~/kube-cluster`:<br/>
-`~/kube-cluster/hosts`<br/>
+Following from the same website, created a hosts file in a new directory <code>~/kube-cluster</code>:<br/>
+<code>~/kube-cluster/hosts</code><br/>
 containing the following groups:
 
 ```
