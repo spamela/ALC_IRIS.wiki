@@ -52,7 +52,7 @@ but when trying on my K8s cluster at STFC, I got
  nslookup: can't resolve 'kubernetes.default'
  command terminated with exit code 1
 ```
-so clearly it failed. I tried troubleshooting with all the advise from that website above, but everything was fine and so could not understand what was wrong. In the end just sent an email to the STFcloud support, Martin Summers and Alex Dibbo dealt with the issue: mailto:cloud-support@gridpp.rl.ac.uk but they need to change the configuration of the cloud VMs and specifically allow for this to be possible. At the moment still waiting for action on their part...<br/>
+so clearly it failed. I tried troubleshooting with all the advise from that website above, but everything was fine and so could not understand what was wrong. In the end just sent an email to the STFcloud support, Martin Summers and Alex Dibbo dealt with the issue: cloud-support@gridpp.rl.ac.uk but they need to change the configuration of the cloud VMs and specifically allow for this to be possible. At the moment still waiting for action on their part...<br/>
 So, this one was a legitimate issue! I guess if I start challenging the STFC cloud, it means I'm starting to get to grips with K8s ;)
 <br/>
 <br/>
