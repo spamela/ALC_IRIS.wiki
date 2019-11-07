@@ -211,7 +211,7 @@ kubectl get deployments --all-namespaces
 <br/>
 
 ## Testing RBAC Roles
-Also, a very useful test to check RBAC is working properly on your K8s cluster is to follow [thi blog](https://medium.com/@rschoening/read-only-access-to-kubernetes-cluster-fcf84670b698). Basically, it just runs a pod on the cluster, and then tries to do a "get pods" from that pod, to check that the service-account of the pod has access to other namespaces. You can do this very easily by having the file `test-rbac.yaml` with the content:
+Also, a very useful test to check RBAC is working properly on your K8s cluster is to follow [this blog](https://medium.com/@rschoening/read-only-access-to-kubernetes-cluster-fcf84670b698). Basically, it just runs a pod on the cluster, and then tries to do a "get pods" from that pod, to check that the service-account of the pod has access to other namespaces. You can do this very easily by having the file `test-rbac.yaml` with the content:
 
 ```
 apiVersion: v1
