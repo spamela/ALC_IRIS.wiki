@@ -1,6 +1,5 @@
 ## Documentation for ALC-IRIS works
 <br/><br/><br/>
-[[TEST PAGE|TEST\_PAGE]]
 
 ### Deploying ditto at CCFE
 
