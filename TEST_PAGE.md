@@ -231,7 +231,7 @@ dakota -i dakota_jorek.scan -o dakota_jorek.out
 ./launch_optimisations.perl
 ```
 
-=== DAKOTA and DOCKER together ===
+### DAKOTA and DOCKER together
 Now, let's try to integrate [[Dakota and Jorek together into Docker|Dakota\_Jorek\_Docker]] containers.<br/>
 [[See here|Docker\_docs]] for the Docker logs.
 
