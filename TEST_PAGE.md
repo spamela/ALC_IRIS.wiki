@@ -1,74 +1,232 @@
-## Integrating Dakota and Jorek into Docker containers
-In this log, we attempt to integrate the [[Dakota-Jorek workflow|DAKOTA\_apps]] into Docker.<br/>
-First we create a single container that contains both Dakota and JOREK together, then we will try with two separate containers that speak to each other.<br/>
-See links for previous logs [[on Dakota|DAKOTA\_apps]] and [[on Docker|Docker\_docs]].
+## Basic log for what I learned with Docker so far
+Before starting, note that if you're going to create a lot of heavy images (typical if building on top of an OS like SL-7), then better do it on a VM at STFC that on your laptop (for memory use)...
 
-### Single container with both Dakota and JOREK
-Here again, you need to make sure you have a copy of the JOREK code.<br/>
-All the rest can be obtained from unzipping the file:
+### Installation for Ubuntu
+
+Installation on Ubuntu-19.04 is a bit shifty because Docker is only up to 18.04 at the moment, but it is definitely possible, using:
 
 ```
-wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_jorek_docker.zip
-unzip dakota_jorek_docker.zip
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable edge test"
+sudo apt-get update
+apt-cache policy docker-ce
+sudo apt-get install -y docker-ce
 ```
-which contains the Docker file, as well as the directory that contains all jorek-wrapper scripts. You can then build and run the image/container as
+
+### Simple Fortran Hello-World example
+Create a directory and go there:
 
 ```
-cd dakota_jorek_docker
-docker build -t my_tag .
-docker run -d my_tag
+mkdir simple_fortran_example
+cd simple_fortran_example
 ```
-This example simply runs a sweep of two parameters (2D-scan). Now, for the more complex workflow described [[here|DAKOTA\_apps]].
-
-### Running Workflow of Dakota parameter-sweep followed by Dakota Optimisation
-As above, we first run the parameter sweep (again, make sure you have the JOREK code in your working directory):
+and create the following files with these contents:<br/>
+<br/>**hello_fortran.f90**
 
 ```
-wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_jorek_docker.zip
-unzip dakota_jorek_docker.zip
-cd dakota_jorek_docker
-cp -r /location/of/jorek/ .
-docker build -t my_tag .
-docker run -d my_tag
+program hello_fortran
+   
+  implicit none
+   
+  integer :: i, n
+  real, dimension(:), allocatable :: x
+  real*8 :: factor
+   
+  write(*,*) "Hello fortran!"
+  write(*,*) "Reading input file."
+   
+  open(unit=101, file='hello_fortran_input.txt', status='old', action='read')
+    read(101,*) n
+    allocate(x(n))
+    read(101,*) x
+  close(101)
+   
+  factor = 2.0
+  do i = 1,n
+    x(i) = x(i) * factor
+  end do
+   
+  open(unit=102, file='hello_fortran_output.txt', status='replace', action='write')
+    write(102,*)x
+  close(102)
+   
+  write(*,*) "Results written."
+   
+end program hello_fortran
 ```
-Once your container is running, check it:
+<br/><br/>**hello_fortran_input.txt**
+
+```
+10
+10.0 9.0 8.0 7.0 6.0 6.0 7.0 8.0 9.0 10.0
+```
+<br/><br/>**makefile**
+
+```
+all: hello_fortran.o
+	gfortran -o hello_fortran hello_fortran.o
+hello_fortran.o: hello_fortran.f90
+	gfortran -c -g -ffree-line-length-none hello_fortran.f90
+clean:
+	rm -f hello_fortran.o hello_fortran.exe
+```
+<br/><br/>
+This is an extremely simple fortran program, you can just `make` it and then run it. It will read the file `hello_fortran_input.txt` and multiply its array by the value `factor` and print the result into a file called `hello_fortran_output.txt`.
+
+
+### Creating an image and container to run the fortran code
+Now that we have this, we will create the Docker image for this code. Here we just do a very simple example using a Scientific-Linux image to run a hello-world fortran code.<br/>
+Edit the file `Dockerfile` and print the following content to it:
+
+```
+FROM sl:7
+ENV container docker
+
+MAINTAINER Stan Pamela <stanislas.pamela@ukaea.uk>
+
+RUN yum update -y
+
+RUN yum install -y gcc-gfortran gdb make lapack-devel blas-devel
+
+COPY makefile hello_fortran.f90 hello_fortran_input.txt /hello_fortran_dir/
+
+WORKDIR /hello_fortran_dir/
+
+RUN make
+
+CMD ["./hello_fortran"]
+```
+This is very straight-forward. To create the image, simply run
+
+```
+docker build -t hello_fortran .
+```
+where the `-t hello_fortran` means that we are tagging this image with the name "hello_fortran".<br/>
+Now that the image is created, you can view it by running
+
+```
+# docker image ls
+REPOSITORY                                                       TAG                  IMAGE ID            CREATED             SIZE
+hello_fortran                                                    latest               842dbd1f12ac        53 seconds ago      380MB
+```
+<br/>
+Now that we have the image, we can create/run a container from that image, by doing
+
+```
+# docker run hello_fortran
+ Hello fortran!
+ Reading input file.
+ Results written.
+```
+IMPORTANT: if you are running a code inside the container that takes a long time, run the container in detached mode:
+
+```
+docker run -d your_image_name
+```
+<br/>
+
+### Getting the output
+This above is just the printout of the container log, but if we actually want to look at the container itself, to retrieve the input/output files and anything else that was run in the container, we must first retrieve the name of the container, by doing
 
 ```
 # docker ps -a
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                  PORTS               NAMES
-770149ad2037        my_tag              "/bin/bash -c ./job.…"   5 seconds ago       Up 3 seconds                                agitated_maxwell
+CONTAINER ID        IMAGE                     COMMAND                  CREATED             STATUS                     PORTS               NAMES
+c219d20a997d        hello_fortran             "./hello_fortran"        2 minutes ago       Exited (0) 2 minutes ago                       determined_ishizaka
 ```
-You can look at the progress by following the output file from the container:
+and then, we can either export the entire container content like this:
 
 ```
-# docker cp 770149ad2037:/jorek_working_dir/run_dakota/dakota_jorek.dat .
-# cat dakota_jorek.dat 
- %eval_id interface             x1             x2  response_fn_1  response_fn_2  response_fn_3  response_fn_4 
- 1            NO_ID              0              0      4.6258362            4.6      2.7620184        2.15418 
- 2            NO_ID            0.5              0      4.6015063            4.6      2.8587089      2.3382459 
- 3            NO_ID              1              0      4.5662093            4.6      2.2070565      1.9320102 
- 4            NO_ID              0            0.5      4.5901075            4.6      2.9717402      2.4064875 
- 5            NO_ID            0.5            0.5      4.5793272            4.6      3.5486975      3.0488148 
- 6            NO_ID              1            0.5      4.5712351            4.6      3.5736773      3.1244307 
- 7            NO_ID              0              1      4.5227703            4.6      3.7051957      2.6489542 
- 8            NO_ID            0.5              1      4.5453866            4.6      4.3107491      3.6327689 
- 9            NO_ID              1              1      4.5910813            4.6      7.4712725      5.8914037 
+docker export c219d20a997d > output_tmp.tar
 ```
-If you do not have these tabular values it means the runs are still ongoing. Once this run is finished, you can retrieve all the input directories to start the second phase:
+or, we can get specific files since we know their location/name inside the container:
+```
+# docker cp c219d20a997d:hello_fortran_dir/hello_fortran_output.txt ./output_tmp.txt
+# cat output_tmp.txt 
+ 20.0000000       18.0000000       16.0000000       14.0000000       12.0000000       12.0000000       14.0000000       16.0000000       18.0000000       20.0000000
+```
+<br/>
+
+### Docker Repository
+
+Now have user login for Docker: spamela, usual passwd.<br/>
+With this, now can push container images and then run them from any other machine. Tested simple transfer from STFC VM to local Ubuntu and works fine.
+
+### Docker image for JOREK
+Before doing the container, it helps at least to make sure you know how to install JOREK on SL-7.<br/>
+A simple tutorial can be [[found here for this|JOREK\_SL7]].<br/>
+Based on this, we create a simple Dockerfile to build JOREK inside an SL-7 container:
 
 ```
-mkdir run_dakota_optimise
-cd run_dakota_optimise
-mv ../jorek .
-wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_optimise.zip
-unzip dakota_optimise.zip
-docker cp 770149ad2037:/jorek_working_dir/run_dakota/ tmp_dir
-mv tmp_dir/workdir_jorek.* .
-rm -rf tmp_dir
-mv dakota_optimise/Dockerfile.optimise .
-mv dakota_optimise/send_dakota_optimisation.perl .
-docker build -t my_tag2 -f Dockerfile.optimise .
-./send_dakota_optimisation.perl
-```
-Note: you need to make sure that the tag name "my_tag2" in the file `send_dakota_optimisation.perl` corresponds to the name you used for the `docker build` command.
+# --- Docker file for a JOREK installation on SL-7
+FROM sl:7
+ENV container docker
+MAINTAINER Stan Pamela <stanislas.pamela@ukaea.uk>
 
+# --- Packages and environment
+RUN yum update -y
+RUN yum install -y gcc-c++ gcc-gfortran gdb make lapack-devel blas-devel openmpi-devel zlib-devel wget perl 
+perl-Data-Dumper
+ENV PATH="/usr/lib64/openmpi/bin:${PATH}"
+
+# --- Copy JOREK into workdir and go there.
+# --- jorek.git is not open-source, so need to copy it directly
+# --- ie. you need to have a version of jorek (here called just ./jorek/)
+COPY jorek/ /jorek_working_dir/jorek/
+ENV HOME="/jorek_working_dir"
+
+# --- Download Scotch and Pastix libraries
+WORKDIR /jorek_working_dir/libs/
+RUN wget https://github.com/spamela/ALC_IRIS/raw/master/jorek_data/scotch_5.1.tar.bz
+RUN wget https://github.com/spamela/ALC_IRIS/raw/master/jorek_data/pastix_5.2.2.22.tar.bz
+RUN tar -xvzf scotch_5.1.tar.bz
+RUN tar -xvzf pastix_5.2.2.22.tar.bz
+
+# --- Install Scotch
+WORKDIR /jorek_working_dir/libs/scotch_5.1/src/
+RUN wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/Makefile.inc.scotch
+RUN mv Makefile.inc.scotch Makefile.inc
+RUN make -j
+RUN make -j ptscotch
+
+# --- Install Pastix
+WORKDIR /jorek_working_dir/libs/pastix_5.2.2.22/src/
+RUN wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/config.in.pastix
+RUN mv config.in.pastix config.in
+RUN make -j
+RUN make -j install
+
+# --- Install JOREK
+WORKDIR /jorek_working_dir/jorek/
+RUN wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/jorek_data/Makefile.inc.jorek
+RUN mv Makefile.inc.jorek Makefile.inc
+RUN sed 's/n_tor          = 11/n_tor          = 1/g' models/model303/mod_parameters.f90 > tmp.txt
+RUN sed 's/n_plane        = 32/n_plane        = 1/g' tmp.txt > models/model303/mod_parameters.f90
+RUN rm tmp.txt  
+RUN make -j
+
+# --- Run JOREK Tearing mode example
+WORKDIR /jorek_working_dir/run/
+RUN cp ../jorek/jorek_model303 .
+RUN cp ../jorek/namelist/model300/intear .
+#RUN echo "./jorek_model303 < ./intear > ./jorek_output.txt" > job.launch
+RUN echo "mpirun -np 1 --allow-run-as-root ./jorek_model303 < ./intear > ./jorek_output.txt 2> tmp.out" > 
+job.launch
+RUN chmod +x ./job.launch
+ENTRYPOINT ["/bin/bash","-c","./job.launch"]
+```
+build this as
+
+```
+docker build -t jorek_test .
+docker run jorek_test
+```
+IMPORTANT: if you are running a JOREK job that takes a long time, run the container in detached mode:
+
+```
+docker run -d jorek_test
+```
+Note I had a bit of trouble getting mpirun to work, and also to get the `<` to be accepted by Docker. Just couldn't find a way with CMD and had to use a script with an ENTRYPOINT...<br/>
+
+=== DAKOTA and DOCKER together ===
+Now, let's try to integrate [[Dakota and Jorek together into Docker|Dakota\_Jorek\_Docker]] containers.<br/>
+[[See here|DAKOTA\_apps]] for the Dakota logs.
