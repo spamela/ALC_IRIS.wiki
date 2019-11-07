@@ -8,7 +8,7 @@ easyVVUQ is a tool to launch varying parameter sample scans for a given applicat
 Following the tutorial, the blackbox step of the workflow is created by a perl script that handles the JOREK input/output. For example, you can use the following file <code>run_jorek.perl</code>
  wget https://raw.githubusercontent.com/spamela/ALC_IRIS/master/VECMA_apps/easyvvuq_jorek_test.py
 This script expects the name of the JOREK input file as argument, ie. it is run as:
-```./run_jorek.perl intear```
+```./run_jorek.perl intear```<br/>
 and it outputs the expected CSV format for easyVVUQ. In this case, we record the volume and the current, eg. the file <code>output.csv</code>
  Volume,Current
  197.3787825,0.2038152
