@@ -12,5 +12,8 @@ docker build -t web_front .
 docker container run --privileged --name web_front -v /var/run/docker.sock:/var/run/docker.sock -p 8080:80 -d web_front
 ```
 
-Then, you can access the web-page by going to:<br/>
+Then, you can access the web-page by going to:
+
+```
 <IP-address>:8080/
+```
