@@ -77,6 +77,7 @@ docker build -t my_tag2 -f Dockerfile.optimise .
 Note: you need to make sure that the tag name "my_tag2" in the file `send_dakota_optimisation.perl` corresponds to the name you used for the `docker build` command.
 
 ### Dakota container running scans based on separate Jorek container
+#### Single Jorek container
 First you need an individual Jorek container. This can be found in:
 
 ```
@@ -101,3 +102,4 @@ docker cp your-input-file <container-id>:/jorek_working_dir/run/
 docker exec -w /jorek_working_dir/run -it jorek_alone ../job.launch ../jorek/jorek_model303 ./your-input-file jorek_output.txt
 ```
 
+#### Single Dakota container
