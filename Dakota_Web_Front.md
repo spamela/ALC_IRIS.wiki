@@ -1,1 +1,2 @@
 ## Running a web front-end for Dakota
+Based on git version of Alpine Apache2-PHP at [https://github.com/alfg/docker-php-apache](https://github.com/alfg/docker-php-apache), and []() on the Alpine DinD (Docker in Docker), made a combined Dockerfile to launch a web server that creates containers for Dakota.
