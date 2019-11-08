@@ -1,2 +1,16 @@
 ## Running a web front-end for Dakota
-Based on git version of Alpine Apache2-PHP at [https://github.com/alfg/docker-php-apache](https://github.com/alfg/docker-php-apache), and []() on the Alpine DinD (Docker in Docker), made a combined Dockerfile to launch a web server that creates containers for Dakota.
+This Docker container enables to run an Apache2-PHP server that can deploy other containers.<br/>
+The `Dockerfile` was built by combining two different cases, namely Apache2-PHP and Docker-in-Docker.<br/>
+The original Dockerfiles can be found in
+* Apache2-PHP from: [https://github.com/jpetazzo/dind.git](https://github.com/jpetazzo/dind.git)
+* Docker-in-Docker (DinD) from: [https://github.com/alfg/docker-php-apache.git](https://github.com/alfg/docker-php-apache.git)
+
+Install Docker on Ubuntu, and as root user on your machine, build and run the container as:
+
+```
+docker build -t web_front .
+docker container run --privileged --name web_front -v /var/run/docker.sock:/var/run/docker.sock -p 8080:80 -d web_front
+```
+
+Then, you can access the web-page by going to:<br/>
+<IP-address>:8080/
