@@ -248,6 +248,10 @@ docker build -t docker-username/repository-name:tag-eg-latest .
 docker push docker-username/repository-name:tag-eg-latest
 # run container based on registry image:
 docker container run --name my-name -d docker-username/repository-name:tag-eg-latest
+# execute command inside running container:
+docker exec -it container-name pwd
+# execute command inside running container from a chosen directory:
+docker exec -w /choose/directory/ -it container-name pwd
 ```
 
 
