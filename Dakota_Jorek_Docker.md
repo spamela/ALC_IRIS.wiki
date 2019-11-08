@@ -106,3 +106,16 @@ docker exec -w /jorek_working_dir/run -it jorek_alone ../job.launch ../jorek/jor
 ```
 
 ### Single Dakota container
+Now, the isolated container for Dakota, which you can get from:
+
+```
+git clone https://github.com/spamela/ALC_IRIS.git
+cd ./ALC_IRIS/Dakota/dakota_jorek_separate_containers/dakota_container/
+```
+and build/run/test using the commands:
+
+```
+docker build -t dakota_alone .
+docker container run --name dakota_alone -d dakota_alone
+docker exec -it dakota_alone dakota -version
+```
