@@ -236,12 +236,18 @@ docker image ls
 docker ps -a
 # build an image from a place where you have a Dockerfile:
 docker build -t my-name .
-# launch a container based on an image:
+# launch a container based on an image (note, the "-d" flag is for "detached"):
 docker container run --name my-name -d my-name
 # a useful way to delete both a container and its image (assuming they are both named "my-name") is:
 MY_DOCKER_NAME=my-name ; TMP_STRING=`docker ps -aqf "name=$MY_DOCKER_NAME"` ; TMP_STRING2=`docker image ls | grep $MY_DOCKER_NAME` ; TMP_STRING2=( $TMP_STRING2 ) ; echo $TMP_STRING ${TMP_STRING2[2]} ; docker rm -f $TMP_STRING ; docker rmi -f ${TMP_STRING2[2]}
-# launch a container exposing a port:
-
+# log in to the docker registry:
+docker login
+# build and image that you want to push to your docker registry:
+docker build -t docker-username/repository-name:tag-eg-latest .
+# push the image up to your docker registry:
+docker push docker-username/repository-name:tag-eg-latest
+# run container based on registry image:
+docker container run --name my-name -d docker-username/repository-name:tag-eg-latest
 ```
 
 
