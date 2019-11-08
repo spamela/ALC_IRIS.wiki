@@ -8,13 +8,17 @@ Here again, you need to make sure you have a copy of the JOREK code.<br/>
 All the rest can be obtained from unzipping the file:
 
 ```
-wget https://github.com/spamela/ALC_IRIS/raw/master/Dakota/dakota_jorek_docker.zip
-unzip dakota_jorek_docker.zip
+git clone https://github.com/spamela/ALC_IRIS.git
+cd ./ALC_IRIS/Dakota/dakota_jorek_docker/
 ```
-which contains the Docker file, as well as the directory that contains all jorek-wrapper scripts. You can then build and run the image/container as
+which contains the Docker file, as well as the directory that contains all jorek-wrapper scripts. Then, you need to make sure you have the `jorek` code in this directory:
 
 ```
-cd dakota_jorek_docker
+cp -r /path/to/jorek/ .
+```
+After this, you can build and run the image/container as
+
+```
 docker build -t my_tag .
 docker run -d my_tag
 ```
