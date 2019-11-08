@@ -77,4 +77,27 @@ docker build -t my_tag2 -f Dockerfile.optimise .
 Note: you need to make sure that the tag name "my_tag2" in the file `send_dakota_optimisation.perl` corresponds to the name you used for the `docker build` command.
 
 ### Dakota container running scans based on separate Jorek container
+First you need an individual Jorek container. This can be found in:
+
+```
+git clone https://github.com/spamela/ALC_IRIS.git
+cd ./ALC_IRIS/Dakota/dakota_jorek_separate_containers/jorek_container/
+```
+This image contains a few simple scripts.
+* The waiting_for_actions.sh script will be launched inside the container.<br/>It just runs a sleeping loop to keep the container alive for actions to be executed from outside.
+* The job.launch is a script that will be used to run an executable.<br/>It takes 3 arguments as input: executable, input-file and output-file
+
+To build and run this image, you can use the following commands:
+
+```
+docker build -t jorek_alone .
+docker container run --name jorek_alone -d jorek_alone
+```
+Once the container is running, you can execute Jorek jobs inside that container. Note here we assume you want to run "your-input-file" that you first need to copy into the container, but of course you can use an input file from the jorek/namelist/model300 for example:
+
+```
+docker exec -it jorek_alone mkdir /jorek_working_dir/run
+docker cp your-input-file <container-id>:/jorek_working_dir/run/
+docker exec -w /jorek_working_dir/run -it jorek_alone ../job.launch ../jorek/jorek_model303 ./your-input-file jorek_output.txt
+```
 
