@@ -227,6 +227,24 @@ docker run -d jorek_test
 ```
 Note I had a bit of trouble getting mpirun to work, and also to get the `<` to be accepted by Docker. Just couldn't find a way with CMD and had to use a script with an ENTRYPOINT...<br/>
 
+### Useful Docker commands
+Basic commands like these are essential:
+```
+# view images:
+docker image ls
+# view containers:
+docker ps -a
+# build an image from a place where you have a Dockerfile:
+docker build -t my-name .
+# launch a container based on an image:
+docker container run --name my-name -d my-name
+# a useful way to delete both a container and its image (assuming they are both named "my-name") is:
+MY_DOCKER_NAME=my-name ; TMP_STRING=`docker ps -aqf "name=$MY_DOCKER_NAME"` ; TMP_STRING2=`docker image ls | grep $MY_DOCKER_NAME` ; TMP_STRING2=( $TMP_STRING2 ) ; echo $TMP_STRING ${TMP_STRING2[2]} ; docker rm -f $TMP_STRING ; docker rmi -f ${TMP_STRING2[2]}
+# launch a container exposing a port:
+
+```
+
+
 ### DAKOTA and DOCKER together
 Now, let's try to integrate [[Dakota and Jorek together into Docker|Dakota\_Jorek\_Docker]] containers.<br/>
 [[See here|DAKOTA\_apps]] for the Dakota logs.
