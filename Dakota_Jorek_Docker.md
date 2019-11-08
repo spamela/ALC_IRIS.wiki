@@ -1,9 +1,9 @@
-## Integrating Dakota and Jorek into Docker containers
+# Integrating Dakota and Jorek into Docker containers
 In this log, we attempt to integrate the [[Dakota-Jorek workflow|DAKOTA\_apps]] into Docker.<br/>
 First we create a single container that contains both Dakota and JOREK together, then we will try with two separate containers that speak to each other.<br/>
 See links for previous logs [[on Dakota|DAKOTA\_apps]] and [[on Docker|Docker\_docs]].
 
-### Single container with both Dakota and JOREK
+## Single container with both Dakota and JOREK
 Here again, you need to make sure you have a copy of the JOREK code.<br/>
 All the rest can be obtained from unzipping the file:
 
@@ -24,7 +24,7 @@ docker run -d my_tag
 ```
 This example simply runs a sweep of two parameters (2D-scan). Now, for the more complex workflow described [[here|DAKOTA\_apps]].
 
-### Running Workflow of Dakota parameter-sweep followed by Dakota Optimisation
+## Running Workflow of Dakota parameter-sweep followed by Dakota Optimisation
 As above, we first run the parameter sweep (again, make sure you have the JOREK code in your working directory):
 
 ```
@@ -76,8 +76,8 @@ docker build -t my_tag2 -f Dockerfile.optimise .
 ```
 Note: you need to make sure that the tag name "my_tag2" in the file `send_dakota_optimisation.perl` corresponds to the name you used for the `docker build` command.
 
-### Dakota container running scans based on separate Jorek container
-#### Single Jorek container
+## Dakota container running scans based on separate Jorek container
+### Single Jorek container
 First you need an individual Jorek container. This can be found in:
 
 ```
@@ -102,4 +102,4 @@ docker cp your-input-file <container-id>:/jorek_working_dir/run/
 docker exec -w /jorek_working_dir/run -it jorek_alone ../job.launch ../jorek/jorek_model303 ./your-input-file jorek_output.txt
 ```
 
-#### Single Dakota container
+### Single Dakota container
