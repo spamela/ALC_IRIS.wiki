@@ -14,11 +14,12 @@ The original Dockerfiles can be found in
 Install Docker on Ubuntu, and as root user on your machine, build and run the container as:
 
 ```
-docker build -t web_front .
+docker build -t spamela2/dakota_web_front:latest .
 docker container run --privileged --name web_front -v /var/run/docker.sock:/var/run/docker.sock -p 8080:80 -d web_front
+docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_IRIS/Dakota/web_front/dakota_runs/:/dakota_runs/ -p 8080:80 -d spamela2/dakota_web_front:latest
 ```
 
-Then, you can access the web-page by going to:
+Note that this enables the access of a local directory where things get shared with other containers later on, here the directory <code>/root/ALC_IRIS/Dakota/web_front/dakota_runs/</code>.Then, you can access the web-page by going to:
 
 ```
 <IP-address>:8080/
