@@ -14,9 +14,9 @@ The original Dockerfiles can be found in
 Install Docker on Ubuntu, and as root user on your machine, build and run the container as:
 
 ```
-docker build -t spamela2/dakota_web_front:latest .
 mkdir VVebUQ_runs
 echo `pwd`/VVebUQ_runs/ > config.in
+docker build -t spamela2/dakota_web_front:latest .
 docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_IRIS/Dakota/web_front/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d spamela2/dakota_web_front:latest
 ```
 
