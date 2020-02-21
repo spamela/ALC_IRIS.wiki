@@ -165,7 +165,7 @@ MAINTAINER Stan Pamela <stanislas.pamela@ukaea.uk>
 # --- Packages and environment
 RUN yum update -y
 RUN yum install -y gcc-c++ gcc-gfortran gdb make lapack-devel blas-devel openmpi-devel zlib-devel wget perl 
-perl-Data-Dumper
+perl-Data-Dumper hdf5 hdf5-devel hdf5-openmpi
 ENV PATH="/usr/lib64/openmpi/bin:${PATH}"
 
 # --- Copy JOREK into workdir and go there.
