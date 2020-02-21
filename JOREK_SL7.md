@@ -15,7 +15,7 @@ export LANGUAGE=en_US.UTF-8 ; export LANG=en_US.UTF-8 ; export LC_ALL=en_US.UTF-
 <br/>This installs the required libraris and compilers:
 
 ```
-sudo yum install -y gcc-c++ gcc-gfortran gdb make lapack-devel blas-devel openmpi-devel  zlib-devel git
+sudo yum install -y gcc-c++ gcc-gfortran gdb make lapack-devel blas-devel openmpi-devel  zlib-devel git hdf5 hdf5-devel hdf5-openmpi
 ```
 <br/>This makes sure the compilers are in your path:
 
