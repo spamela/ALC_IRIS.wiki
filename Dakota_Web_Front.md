@@ -11,7 +11,7 @@ The original Dockerfiles can be found in
 * Apache2-PHP from: [https://github.com/jpetazzo/dind.git](https://github.com/jpetazzo/dind.git)
 * Docker-in-Docker (DinD) from: [https://github.com/alfg/docker-php-apache.git](https://github.com/alfg/docker-php-apache.git)
 
-Install Docker on Ubuntu, and as root user on your machine, build and run the container as:
+Install Docker on Ubuntu, and as root user on your machine, build and run the container as (using your docker-username):
 
 ```
 mkdir VVebUQ_runs
@@ -25,3 +25,5 @@ Note that this enables the access of a local directory where things get shared w
 ```
 <IP-address>:8080/
 ```
+
+Of course, in that case it means you need to make sure the port-8080 is allowed on your machine. At STFC Stack this can be done in the security rules.
