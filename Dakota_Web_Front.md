@@ -20,7 +20,7 @@ docker build -t spamela2/dakota_web_front:latest .
 docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_IRIS/Dakota/web_front/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d spamela2/dakota_web_front:latest
 ```
 
-Note that this enables the access of a local directory where things get shared with other containers later on, here the directory <code>/root/ALC_IRIS/Dakota/web_front/dakota_runs/</code>. Also, you may want to push this image to use it directly... Then, you can access the web-page by going to:
+Note that this enables the access of a local directory where things get shared with other containers later on, here the directory <code>/root/ALC_IRIS/Dakota/web_front/VVebUQ_runs/</code>. Also, you may want to push this image to use it directly... Then, you can access the web-page by going to:
 
 ```
 <IP-address>:8080/
