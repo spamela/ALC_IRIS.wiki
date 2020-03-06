@@ -23,6 +23,8 @@ docker container run --privileged --name dakota_web_front -v /var/run/docker.soc
 /root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d spamela2/dakota_web_front:latestVVebUQ
 ```
 
+Note-1: It is important to note that you can change the image name 'VVebUQ' of the main app to whatever you wish, but the Dakota image needs to be called 'dakota_image'.
+
 Note that this enables the access of a local directory where things get shared with other containers later on, here the directory <code>/root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/</code>. Also, you may want to push this image to use it directly... Then, you can access the web-page by going to:
 
 ```
