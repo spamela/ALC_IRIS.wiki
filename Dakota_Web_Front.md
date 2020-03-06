@@ -11,12 +11,16 @@ The original Dockerfiles can be found in
 * Apache2-PHP from: [https://github.com/jpetazzo/dind.git](https://github.com/jpetazzo/dind.git)
 * Docker-in-Docker (DinD) from: [https://github.com/alfg/docker-php-apache.git](https://github.com/alfg/docker-php-apache.git)
 
-Install Docker on Ubuntu, and as root user on your machine, build and run the container as (using your docker-username):
+Install Docker on Ubuntu, and as root user on your machine, build and run the containers as:
 
 ```
+cd dakota_container
+docker build -t dakota_image .
+cd -
 echo `pwd`/VVebUQ_runs/ > config.in
-docker build -t spamela2/dakota_web_front:latest .
-docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d spamela2/dakota_web_front:latest
+docker build -t VVebUQ .
+docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d VVebUQ
+/root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d spamela2/dakota_web_front:latestVVebUQ
 ```
 
 Note that this enables the access of a local directory where things get shared with other containers later on, here the directory <code>/root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/</code>. Also, you may want to push this image to use it directly... Then, you can access the web-page by going to:
