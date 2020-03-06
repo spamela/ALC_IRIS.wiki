@@ -18,9 +18,9 @@ cd dakota_container
 docker build -t dakota_image .
 cd -
 echo `pwd`/VVebUQ_runs/ > config.in
-docker build -t VVebUQ .
-docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d VVebUQ
-/root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d spamela2/dakota_web_front:latestVVebUQ
+docker build -t vvebuq .
+docker container run --privileged --name dakota_web_front -v /var/run/docker.sock:/var/run/docker.sock -v /root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d vvebuq
+/root/ALC_IRIS/VVeb.UQ/VVebUQ_runs/:/VVebUQ_runs/ -p 8080:80 -d spamela2/dakota_web_front:latest
 ```
 
 Note-1: It is important to note that you can change the image name 'VVebUQ' of the main app to whatever you wish, but the Dakota image needs to be called 'dakota_image'.
